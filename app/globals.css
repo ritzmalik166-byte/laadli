@@ -209,7 +209,6 @@ html:not(.darshan-over):has(.darshan) .hero-swing *{ animation-play-state:paused
 .window:focus-visible .window-plate{ translate:none; }
 @media (hover:hover){ .window:hover .window-plate{ translate:none; } .window:hover .window-open img{ scale:1.09; } .window:hover .window-frame{ filter:drop-shadow(0 0 16px rgb(226 232 245/.6)); } }
 @media (hover:none){ .pos-0 .window-plate{ translate:none; } }
-.props-bell{ position:absolute; inset:0 0 auto; margin-inline:auto; height:0; z-index:1; pointer-events:none; } .props-bell span{ --drop:44px; position:absolute; top:0; right:var(--pad); width:68px; padding-top:var(--drop); transform-origin:47% 0; filter:drop-shadow(0 14px 18px rgb(0 6 30/.5)); animation:tick 3.4s ease-in-out infinite alternate; } .props-bell span::before{ content:""; position:absolute; top:0; left:47%; width:4%; height:calc(var(--drop) + 4px); translate:-50% 0; background:linear-gradient(90deg,#6f6a6c,#efecec 45%,#8a8486); } .props-bell img{ position:relative; display:block; width:100%; height:auto; }
 .slider-controls{ display:flex; align-items:center; gap:16px; } .props-controls{ margin-top:30px; }
 @media (min-width:1024px){ .amen-controls,.loc-controls,.choice-controls{ display:none; } }
 .bars{ display:flex; gap:8px; padding-left:12px; } .bars button{ height:24px; width:32px; display:flex; align-items:center; transition:width .8s var(--io); } .bars i{ height:4px; width:100%; border-radius:2px; background:var(--silver); opacity:.45; transition:background-color .5s,opacity .5s; } .bars [data-on]{ width:72px; } .bars [data-on] i{ background:var(--gold); opacity:1; }
@@ -222,7 +221,6 @@ html:not(.darshan-over):has(.darshan) .hero-swing *{ animation-play-state:paused
   .props{ padding:0; height:calc(780*var(--u)); } .props-stage{ height:100%; display:block; }
   .props-head,.props-texts,.props-controls{ position:absolute; left:calc(80*var(--u)); padding:0; margin:0; }
   .props-head{ top:calc(140*var(--u)); } .props-texts{ top:calc(222*var(--u)); width:calc(450*var(--u)); } .props-text{ gap:calc(14*var(--u)); translate:calc(100*var(--u)) 0; } .props-text[data-side=left]{ translate:calc(-100*var(--u)) 0; }
-  .props-bell span{ --drop:calc(62*var(--u)); width:calc(136*var(--u)); right:calc(34*var(--u)); }
   .props-text .actions{ flex-wrap:nowrap; padding-top:calc(14*var(--u)); } .props-text .btn{ padding:calc(15*var(--u)) calc(28*var(--u)); }
   .props-controls{ top:calc(612*var(--u)); }
   .props-windows{ position:absolute; inset:0; margin:0; height:auto; pointer-events:none; --w:calc(424*var(--u)); } .window{ left:calc(552*var(--u)); top:calc(112*var(--u)); pointer-events:auto; }

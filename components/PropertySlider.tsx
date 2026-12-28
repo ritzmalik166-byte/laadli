@@ -14,7 +14,6 @@ export default function PropertySlider() {
   return (
     <Section id="properties" className="props texture" label="Properties">
       {properties.map((p, i) => <div key={p.slug} className="props-back" data-on={i === at || undefined} aria-hidden><Photo name={p.backdrop} alt="" /></div>)}
-      <div className="stage props-bell" aria-hidden><span><img src="/art/bell-silver.webp" width={420} height={582} alt="" loading="lazy" /></span></div>
       <div ref={ref} className="stage props-stage" {...swipe}>
         <h2 className="t-small-h silver props-head reveal">Find the right address</h2>
         <div className="props-texts reveal">
