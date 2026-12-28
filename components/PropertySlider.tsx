@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { properties } from "@/lib/properties";
 import { useAutoplay, useSwipe } from "@/lib/hooks";
+import Words from "./Words";
 import { EnquireButton, Photo, Section, SliderControls } from "./ui";
 
 export default function PropertySlider() {
@@ -13,9 +14,8 @@ export default function PropertySlider() {
   const swipe = useSwipe(go);
   return (
     <Section id="properties" className="props texture" label="Properties">
-      {properties.map((p, i) => <div key={p.slug} className="props-back" data-on={i === at || undefined} aria-hidden><Photo name={p.backdrop} alt="" /></div>)}
       <div ref={ref} className="stage props-stage" {...swipe}>
-        <h2 className="t-small-h silver props-head reveal">Find the right address</h2>
+        <h2 className="t-small-h silver props-head"><Words>Find the right address</Words></h2>
         <div className="props-texts reveal">
           {properties.map((p, i) => (
             <article key={p.slug} className="props-text" data-on={i === at || undefined} data-side={i < at ? "left" : "right"} inert={i !== at}>
@@ -35,7 +35,7 @@ export default function PropertySlider() {
             const pos = (i - at + n) % n;
             const inner = (
               <>
-                <span className="window-open"><Photo name={p.image} alt={pos ? "" : p.name} sizes="(min-width:1024px) 700px, 140vw" /><span className="window-plate">View property</span></span>
+                <span className="window-open"><Photo name={p.image} alt={pos ? "" : p.name} sizes="(min-width:1024px) 700px, 140vw" /></span>
                 <img className="window-frame" src="/art/jharokha-silver.webp" width={900} height={1200} alt="" loading="lazy" draggable={false} />
               </>
             );

@@ -1,6 +1,6 @@
 // Page copy: Figma. Details, travel times and FAQs: laadligroup.com project pages.
 export type Property = {
-  slug: string; short: string; name: string; tagline: string; blurb: string; cta: string; image: string; backdrop: string;
+  slug: string; short: string; name: string; tagline: string; blurb: string; cta: string; image: string;
   subtitle: string; description: string; gallery: string[];
   facts: { label: string; value: string }[];
   about?: { title: string; paragraphs: string[] };
@@ -19,7 +19,7 @@ export const properties: Property[] = [
     slug: "laadli-govindvan", short: "Govindvan", name: "Laadli Govindvan",
     tagline: "Residential plots in Vrindavan, Mathura",
     blurb: "A gated plotted community behind a carved sandstone entrance, close to the temples of Vrindavan.",
-    cta: "Enquire now", image: "govindvan", backdrop: "avenue",
+    cta: "Enquire now", image: "govindvan",
     subtitle: "Residential plots, Vrindavan, Mathura",
     description: "A gated plotted community behind a carved sandstone entrance, with royal palm avenues and the temples of Vrindavan close by.",
     gallery: ["avenue", "villa", "pool"],
@@ -52,7 +52,7 @@ export const properties: Property[] = [
     slug: "laadli-shyamavan", short: "Shyamavan", name: "Laadli Shyamavan",
     tagline: "Plotted development in Khatu Shyam",
     blurb: "An integrated enclave of wide, tree-lined avenues and botanical gardens.",
-    cta: "Enquire now", image: "shyamavan", backdrop: "pavilion",
+    cta: "Enquire now", image: "shyamavan",
     subtitle: "Plotted development, Khatu Shyam",
     description: "An integrated plotted enclave of wide, tree-lined avenues and botanical gardens, planned for long-term value.",
     gallery: ["shyamavan", "living", "avenue"],
@@ -84,7 +84,7 @@ export const properties: Property[] = [
     slug: "laadli-radhavan", short: "Radhavan", name: "Laadli Radhavan",
     tagline: "Coming soon in Vrindavan",
     blurb: "Our next community in the land of Shri Krishna. Pre-launch registrations are open.",
-    cta: "Register interest", image: "radhavan", backdrop: "radhavan",
+    cta: "Register interest", image: "radhavan",
     subtitle: "Coming soon, Vrindavan, Uttar Pradesh",
     description: "Our next community in the land of Shri Krishna. Register now to hear about plans and prices first.",
     gallery: ["villa", "radhavan-pavilion", "pool"],

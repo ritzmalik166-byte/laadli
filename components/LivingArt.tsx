@@ -44,6 +44,9 @@ const WARP: Record<Preset, string> = {
     d.y += (sin(t*1.05+uv.x*8.)*.0055+sin(t*2.3+uv.x*26.)*.0014)*tip;`,
 };
 
+// after the opening, one picture at a time, once Radha Krishna have fully appeared
+const SETTLE: Record<Preset, number> = { swing: 1900, peacock: 2400, canopy: 2900 };
+
 const VERT = `attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
 const frag = (preset: Preset) => `
 precision highp float;
@@ -125,7 +128,10 @@ export default function LivingArt({ preset, width, height, alt, eager }: { prese
     };
     const wake = () => { if (!raf && ready) raf = requestAnimationFrame(draw); };
 
-    Promise.all([load(`/art/${preset}.webp`), load(`/art/${preset}-light.webp`)]).then((imgs) => {
+    // while the opening plays, the picture stands in: setting this up would make it stutter
+    const quiet = new Promise<void>((ok) => { if (document.querySelector(".darshan")) window.addEventListener("darshan:gone", () => setTimeout(ok, SETTLE[preset]), { once: true }); else ok(); });
+    Promise.all([load(`/art/${preset}.webp`), load(`/art/${preset}-light.webp`), quiet]).then(([art, light]) => {
+      const imgs = [art, light];
       if (dead) return;
       const prog = gl.createProgram()!;
       for (const [type, code] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag(preset)]] as const) {

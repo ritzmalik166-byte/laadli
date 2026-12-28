@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { useSwipe } from "@/lib/hooks";
+import Words from "./Words";
 import { Section, SliderControls } from "./ui";
 
 const places = [
@@ -20,7 +21,7 @@ export default function FluteLocation() {
   return (
     <Section id="location" className="loc" label="Location">
       <div className="pearls" aria-hidden />
-      <h2 className="t-section reveal">Close to the temples, connected to the capital</h2>
+      <h2 className="t-section"><Words>Close to the temples, connected to the capital</Words></h2>
       <div className="stage loc-stage reveal" style={{ "--at": at } as React.CSSProperties}>
         <div className="flute" {...swipe}>
           <img src="/art/flute.webp" width={1920} height={640} alt="" loading="lazy" />

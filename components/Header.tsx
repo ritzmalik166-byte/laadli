@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { nav } from "@/lib/site";
 
 export default function Header() {
@@ -12,13 +13,29 @@ export default function Header() {
     window.addEventListener("keydown", esc); wide.addEventListener("change", shut);
     return () => { window.removeEventListener("keydown", esc); wide.removeEventListener("change", shut); document.documentElement.classList.remove("menu-open"); };
   }, [open]);
+  // The bar has no colour of its own: it takes the colour of whatever is behind it.
+  const bar = useRef<HTMLElement>(null), path = usePathname();
+  useEffect(() => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const el = bar.current!, y = el.offsetHeight / 2;
+      const under = [...document.querySelectorAll<HTMLElement>(".walk,.loc,.story,.prop-body,.legal")].find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+      el.dataset.tone = under && !under.querySelector('.story-in[data-at="2"]') ? "light" : "dark";
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
+    const day = new MutationObserver(ask), scene = document.querySelector(".story-in");
+    if (scene) day.observe(scene, { attributes: true, attributeFilter: ["data-at"] });
+    ask(); addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+    return () => { cancelAnimationFrame(raf); day.disconnect(); removeEventListener("scroll", ask); removeEventListener("resize", ask); };
+  }, [path]);
   return (
-    <header className="header" data-open={open || undefined}>
+    <header ref={bar} className="header" data-open={open || undefined}>
       <Link href="/" className="header-logo" aria-label="Laadli Group, home" onClick={() => setOpen(false)}><img src="/art/logo.webp" width={68} height={68} alt="" /></Link>
       <nav id="menu" className="menu" aria-label="Main">
         {nav.map((n) => <Link key={n.href} href={n.href} className="plate" onClick={() => setOpen(false)}><span>{n.label}</span></Link>)}
       </nav>
-      <Link href="/#visit" className="btn btn--maroon header-cta" onClick={() => setOpen(false)}>Book a site visit</Link>
+      <Link href="/#visit" className="btn btn--gold header-cta" onClick={() => setOpen(false)}>Book a site visit</Link>
       <button type="button" className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><i /><i /></button>
     </header>
   );

@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
+import Words from "./Words";
 import { properties } from "@/lib/properties";
 import { site } from "@/lib/site";
 import { sendEnquiry, validEmail, validPhone } from "@/lib/submit";
@@ -45,10 +46,10 @@ export default function VisitPlanner() {
         <LivingArt preset="peacock" width={1536} height={864} alt="" />
       </div>
       <div className="stage visit-stage">
-        <div className="visit-text reveal">
-          <h2 className="t-section">Come and see it for yourself</h2>
-          <p className="t-lead silver">Three quick steps and your visit is planned. Prefer to talk? Call us.</p>
-          <a className="t-card gold" href={site.phone.href}>{site.phone.display}</a>
+        <div className="visit-text">
+          <h2 className="t-section"><Words>Come and see it for yourself</Words></h2>
+          <p className="t-lead silver reveal">Three quick steps and your visit is planned. Prefer to talk? Call us.</p>
+          <a className="t-card gold reveal" href={site.phone.href}>{site.phone.display}</a>
         </div>
         <div ref={panel} className="planner reveal">
           <div className="planner-bars" aria-hidden>{[0, 1, 2].map((i) => <i key={i} data-on={i <= step || undefined} />)}</div>

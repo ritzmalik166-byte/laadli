@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useAutoplay, useSwipe } from "@/lib/hooks";
+import Words from "./Words";
 import { Arrow, Photo, Section } from "./ui";
 
 const slides = [
@@ -19,8 +20,8 @@ export default function PhotoSlider() {
   const swipe = useSwipe(go);
   return (
     <Section id="walk" className="walk" label="Take a walk through">
-      <div className="pearls" aria-hidden />
-      <h2 className="t-section reveal">Take a walk through</h2>
+      <div className="bells" aria-hidden />
+      <h2 className="t-section"><Words>Take a walk through</Words></h2>
       <div ref={ref} className="walk-slider reveal">
         <div className="walk-track" {...swipe}>
           {slides.map((s, i) => {
