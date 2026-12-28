@@ -1,0 +1,93 @@
+// Page copy: Figma. Details, travel times and FAQs: laadligroup.com project pages.
+export type Property = {
+  slug: string; short: string; name: string; tagline: string; blurb: string; cta: string; image: string; backdrop: string;
+  subtitle: string; description: string; gallery: string[];
+  facts: { label: string; value: string }[];
+  about?: { title: string; paragraphs: string[] };
+  highlights?: { title: string; text: string }[];
+  amenities?: string[];
+  nearby?: { place: string; minutes: number }[];
+  directions?: string;
+  faqs?: { q: string; a: string }[];
+};
+
+const developer = { label: "Developer", value: "Laadli Group" };
+const prices = "Plot sizes, current availability and pricing are shared by our sales team. Use the enquiry form or call +91 70370 30598 and we’ll send you the latest details.";
+
+export const properties: Property[] = [
+  {
+    slug: "laadli-govindvan", short: "Govindvan", name: "Laadli Govindvan",
+    tagline: "Residential plots in Vrindavan, Mathura",
+    blurb: "A gated plotted community behind a carved sandstone entrance, close to the temples of Vrindavan.",
+    cta: "Enquire now", image: "govindvan", backdrop: "avenue",
+    subtitle: "Residential plots, Vrindavan, Mathura",
+    description: "A gated plotted community behind a carved sandstone entrance, with royal palm avenues and the temples of Vrindavan close by.",
+    gallery: ["avenue", "villa", "pool"],
+    facts: [{ label: "Type", value: "Residential plots" }, { label: "Location", value: "Vrindavan, Mathura" }, { label: "Status", value: "Ask us for availability" }, developer],
+    about: { title: "A community for meaningful life", paragraphs: [
+      "Laadli Govindvan is a landmark gated residential plotted township by Laadli Group, strategically located in the prime VIP Road–Sunrakh Road corridor of Vrindavan.",
+      "Envisioned as a residential sanctuary rooted in the spiritual soil of Vrindavan, it is a place where life slows down, where mornings begin with calm, and where the surroundings gently encourage mindful living. Wide internal roads, open green stretches and an uncluttered layout ensure that the land feels open and alive, never crowded, never rushed.",
+    ] },
+    highlights: [
+      { title: "Spiritually enriched planning", text: "A thoughtfully designed layout inspired by the calm, order and timeless rhythm of Vrindavan." },
+      { title: "Nature-led design", text: "Homes and pathways planned around greenery and open skies, allowing nature to breathe freely." },
+      { title: "Connected yet secluded", text: "Well connected to essential routes, while remaining gently distanced from noise and congestion." },
+      { title: "Freedom to create your home", text: "Open plots that allow you to build at your own pace, guided by intention rather than urgency." },
+    ],
+    amenities: ["Club house", "Kids’ play area", "Landscape garden", "Swimming pool", "Open gym", "24×7 security", "Wide internal roads", "Jogging tracks", "Sports complex", "Gated community"],
+    nearby: [
+      { place: "Delhi–Mathura Highway (NH-2)", minutes: 5 }, { place: "Prem Mandir", minutes: 7 }, { place: "ISKCON Temple", minutes: 7 },
+      { place: "Chandrodaya Mandir", minutes: 7 }, { place: "Banke Bihari Mandir", minutes: 10 }, { place: "Yamuna Expressway", minutes: 20 },
+      { place: "Jewar International Airport", minutes: 45 },
+    ],
+    directions: "https://www.google.com/maps/search/?api=1&query=Laadli+Govindvan+Sunrakh+Road+Vrindavan",
+    faqs: [
+      { q: "Where is Laadli Govindvan located?", a: "In the prime VIP Road–Sunrakh Road corridor of Vrindavan, Mathura (Uttar Pradesh), about 7 minutes from Prem Mandir and ISKCON Temple, 10 minutes from Banke Bihari Mandir and 5 minutes from the Delhi–Mathura Highway (NH-2)." },
+      { q: "What type of property is offered?", a: "Laadli Govindvan is a gated residential plotted township offering premium residential plots, so you can build a home at your own pace." },
+      { q: "What are the plot sizes and prices?", a: prices },
+      { q: "Can I visit the site?", a: "Yes. Book a site visit and our Relationship Manager will arrange a personalised tour of Laadli Govindvan." },
+    ],
+  },
+  {
+    slug: "laadli-shyamavan", short: "Shyamavan", name: "Laadli Shyamavan",
+    tagline: "Plotted development in Khatu Shyam",
+    blurb: "An integrated enclave of wide, tree-lined avenues and botanical gardens.",
+    cta: "Enquire now", image: "shyamavan", backdrop: "pavilion",
+    subtitle: "Plotted development, Khatu Shyam",
+    description: "An integrated plotted enclave of wide, tree-lined avenues and botanical gardens, planned for long-term value.",
+    gallery: ["shyamavan", "living", "avenue"],
+    facts: [{ label: "Type", value: "Plotted development" }, { label: "Location", value: "Khatu Shyam" }, { label: "Status", value: "Ask us for availability" }, developer],
+    about: { title: "Where faith becomes everyday life", paragraphs: [
+      "A gated plotted township on the NH-52 Jaipur–Sikar Highway, about 5 minutes from Shree Khatu Shyam Ji Mandir. The total land area of the project is 12,14,052.91 sq. ft.",
+      "Rooted in the spiritual essence of Khatu Shyam Ji, Laadli Shyamavan is envisioned for those who seek more than just a piece of land: a peaceful setting to connect, belong and create a life close to what truly matters.",
+    ] },
+    highlights: [
+      { title: "Nature-led design", text: "Green avenues, gardens and open skies planned into every part of the township." },
+      { title: "Sacred surroundings", text: "Minutes from Shree Khatu Shyam Ji and a wider circuit of revered shrines." },
+      { title: "Peaceful way of living", text: "A calm, gated community where space, silence and balance shape everyday life." },
+      { title: "Well-connected location", text: "On the NH-52 Jaipur–Sikar Highway, close to rail, schools and healthcare." },
+    ],
+    amenities: ["Landscape garden", "Kids’ play area", "24×7 security", "Swimming pool", "Open gym", "Meditation centre"],
+    nearby: [
+      { place: "Shree Shyam Dwar", minutes: 2 }, { place: "Novanta Multi Speciality Hospital", minutes: 2 }, { place: "Shree Khatu Shyam Mandir", minutes: 5 },
+      { place: "Baori Railway Station", minutes: 5 }, { place: "Shree Shyam Kund", minutes: 10 }, { place: "Jeen Mata Mandir", minutes: 10 }, { place: "Harshnath Temple", minutes: 10 },
+    ],
+    directions: "https://www.google.com/maps/search/?api=1&query=Shree+Shyam+Dwar+Khatu+Shyam+Ji+Rajasthan",
+    faqs: [
+      { q: "Where is Laadli Shyamavan located?", a: "On the NH-52 Jaipur–Sikar Highway near Shree Shyam Dwar, Khatu Shyam Ji, District Sikar, Rajasthan." },
+      { q: "What type of property is offered?", a: "Laadli Shyamavan is a gated residential plotted township, so you can build your home at your own pace." },
+      { q: "What are the plot sizes and prices?", a: prices },
+      { q: "Can I visit the site?", a: "Yes. Book a site visit and our Relationship Manager will arrange a personalised tour of Laadli Shyamavan." },
+    ],
+  },
+  {
+    slug: "laadli-radhavan", short: "Radhavan", name: "Laadli Radhavan",
+    tagline: "Coming soon in Vrindavan",
+    blurb: "Our next community in the land of Shri Krishna. Pre-launch registrations are open.",
+    cta: "Register interest", image: "radhavan", backdrop: "radhavan",
+    subtitle: "Coming soon, Vrindavan, Uttar Pradesh",
+    description: "Our next community in the land of Shri Krishna. Register now to hear about plans and prices first.",
+    gallery: ["villa", "radhavan-pavilion", "pool"],
+    facts: [{ label: "Type", value: "Coming soon" }, { label: "Location", value: "Vrindavan, Uttar Pradesh" }, { label: "Status", value: "Pre-launch registrations open" }, developer],
+  },
+];

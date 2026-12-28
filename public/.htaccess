@@ -1,0 +1,16 @@
+# Static hosting rules (Apache / LiteSpeed, e.g. Hostinger)
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Keep project and legal links from the current website working
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^(laadli-govindvan|laadli-shyamavan)\.html$ /properties/$1/ [R=301,L]
+RewriteRule ^(privacy-policy|terms-of-use|disclaimer)\.html$ /$1/ [R=301,L]
+RewriteRule ^contact\.html$ /#visit [R=301,NE,L]
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType video/mp4 "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

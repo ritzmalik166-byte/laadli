@@ -1,0 +1,38 @@
+"use client";
+import { useRef, useState } from "react";
+import { useAutoplay, useSwipe } from "@/lib/hooks";
+import { Photo, Section } from "./ui";
+
+const times = [
+  { name: "Dawn", image: "dawn", title: "The day starts by the Yamuna", text: "Temple bells, mist on the river and a slow first cup of tea. Morning in Vrindavan has its own pace, and our communities keep to it.", alt: "Temples and ghats on the Yamuna at dawn" },
+  { name: "Afternoon", image: "afternoon", title: "Shade, verandahs and open doors", text: "Kadamba trees cool the walkways while children play and elders rest. Every home has a green corner close by.", alt: "Garden homes with kadamba trees and peacocks in the afternoon" },
+  { name: "Night", image: "night", title: "Lamps on the water", text: "The evening aarti ends, the lamps drift past and the family comes home. A home is not just a place to live. It is a place to belong.", alt: "Lamps drifting on the Yamuna at night" },
+];
+
+export default function Story() {
+  const [at, setAt] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const go = (d: number) => setAt((a) => (a + d + 3) % 3);
+  useAutoplay(ref, 9000, () => go(1), at);
+  const swipe = useSwipe(go);
+  return (
+    <Section id="story" className="story" label="Our story">
+      <div ref={ref} className="story-in" data-at={at} {...swipe}>
+        {times.map((t, i) => <div key={t.name} className="story-scene" data-on={i === at || undefined} aria-hidden={i !== at}><Photo name={t.image} alt={t.alt} /></div>)}
+        <div className="story-lamps" aria-hidden><i /><i /><i /><i /></div>
+        <div className="stage story-stage">
+          <div className="story-plate reveal">
+            <div className="story-copies">
+              {times.map((t, i) => <article key={t.name} data-on={i === at || undefined} data-side={i < at ? "left" : "right"} inert={i !== at}><h2 className="t-card maroon">{t.title}</h2><p className="t-body">{t.text}</p></article>)}
+            </div>
+            <p className="t-small bronze">5+ projects delivered since 2010</p>
+          </div>
+          <div className="story-time reveal">
+            <i className="story-line" /><i className="story-knob" />
+            {times.map((t, i) => <button key={t.name} type="button" aria-current={i === at || undefined} onClick={() => setAt(i)}><i />{t.name}</button>)}
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
