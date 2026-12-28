@@ -8,9 +8,32 @@ import { prefersStill } from "@/lib/hooks";
  * a warm key light gives volume, metal catches highlights, and each preset adds
  * its own movement. The plain <img> stays as the fallback.
  */
-type Preset = "swing" | "peacock" | "canopy";
+type Preset = "swing" | "peacock" | "canopy" | "tree";
 
 const WARP: Record<Preset, string> = {
+  // the whole painting of Radha Krishna beneath the tree: the swing sways from its branch,
+  // they breathe and glance, silk stirs, the peacock turns and ripples its train, leaves lift
+  tree: `
+    float swing = smoothstep(.27,.33,uv.x)*(1.-smoothstep(.8,.86,uv.x))*smoothstep(.1,.24,uv.y)*(1.-smoothstep(.8,.86,uv.y));
+    d.x += sin(t*.85)*.0055*(uv.y-.1)*swing;
+    float kc = exp(-pow((uv.x-.47)/.07,2.)-pow((uv.y-.43)/.07,2.)), rc = exp(-pow((uv.x-.71)/.07,2.)-pow((uv.y-.46)/.06,2.));
+    d.y += sin(t*1.5)*.0017*kc + sin(t*1.5+1.3)*.0016*rc;
+    d.x += (uv.x-.47)*sin(t*1.5)*.02*kc + (uv.x-.71)*sin(t*1.5+1.3)*.02*rc;
+    float kh = exp(-pow((uv.x-.46)/.05,2.)-pow((uv.y-.3)/.05,2.)), rh = exp(-pow((uv.x-.72)/.045,2.)-pow((uv.y-.35)/.045,2.));
+    d.x += sin(t*.6)*.0026*kh + sin(t*.6+2.)*.0022*rh;
+    float hem = smoothstep(.6,.7,uv.y)*(1.-smoothstep(.78,.84,uv.y))*smoothstep(.36,.42,uv.x)*(1.-smoothstep(.78,.84,uv.x));
+    d.x += (sin(t*1.25+uv.y*11.+uv.x*5.)*.0026+sin(t*2.1+uv.x*19.)*.0009)*hem;
+    float drape = exp(-pow((uv.x-.33)/.05,2.)-pow((uv.y-.55)/.08,2.)) + exp(-pow((uv.x-.85)/.04,2.)-pow((uv.y-.55)/.07,2.));
+    d.x += sin(t*1.4+uv.y*14.)*.003*drape;
+    float neck = exp(-pow((uv.x-.29)/.035,2.)-pow((uv.y-.7)/.045,2.));
+    d.x += (sin(t*.75)*.006+sin(t*2.)*.0012)*neck; d.y += sin(t*.75+1.1)*.002*neck;
+    float train = smoothstep(.32,.4,uv.x)*(1.-smoothstep(.64,.7,uv.x))*smoothstep(.77,.8,uv.y)*(1.-smoothstep(.87,.9,uv.y));
+    d.y += (sin(uv.x*22.-t*1.3)*.0022+sin(uv.x*41.-t*2.2)*.0007)*train;
+    float bird = exp(-pow((uv.x-.89)/.03,2.)-pow((uv.y-.355)/.025,2.));
+    d.y += abs(sin(t*1.1))*.003*bird; d.x += sin(t*.9)*.0015*bird;
+    float leaf = (1.-smoothstep(.2,.32,uv.y))*(1.-smoothstep(.85,1.,uv.x)*.7) + exp(-pow((uv.y-.86)/.04,2.))*smoothstep(.75,.85,uv.x);
+    d.x += (sin(t*.9+uv.y*9.+uv.x*4.)*.0032+sin(t*1.8+uv.x*27.+uv.y*19.)*.0011)*leaf;
+    d.y += (sin(t*1.05+uv.x*10.)*.0034+sin(t*2.4+uv.x*31.)*.0009)*leaf;`,
   // breathing, garland, veil and silk hems. The ropes stay still.
   swing: `
     float body = smoothstep(.13,.24,uv.x)*(1.-smoothstep(.76,.86,uv.x));
@@ -45,7 +68,7 @@ const WARP: Record<Preset, string> = {
 };
 
 // after the opening, one picture at a time, once Radha Krishna have fully appeared
-const SETTLE: Record<Preset, number> = { swing: 1900, peacock: 2400, canopy: 2900 };
+const SETTLE: Record<Preset, number> = { tree: 1900, swing: 1900, peacock: 2400, canopy: 2900 };
 
 const VERT = `attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
 const frag = (preset: Preset) => `

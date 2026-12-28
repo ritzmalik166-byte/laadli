@@ -10,7 +10,7 @@ const times = [
   { name: "Night", image: "night", title: "Lamps on the water", text: "The evening aarti ends, the lamps drift past and the family comes home. A home is not just a place to live. It is a place to belong.", alt: "Lamps drifting on the Yamuna at night" },
 ];
 
-const PINNED = "(min-width:1024px) and (prefers-reduced-motion:no-preference)";
+const PINNED = "(prefers-reduced-motion:no-preference)";
 
 export default function Story() {
   const [at, setAt] = useState(0);

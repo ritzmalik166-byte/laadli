@@ -226,7 +226,7 @@ html:not(.darshan-over):has(.darshan:not([data-open])) .hero *{ animation-play-s
   .props-text .actions{ flex-wrap:nowrap; padding-top:calc(14*var(--u)); } .props-text .btn{ padding:calc(15*var(--u)) calc(28*var(--u)); }
   .props-controls{ top:calc(612*var(--u)); }
   .props-windows{ position:absolute; inset:0; margin:0; height:auto; pointer-events:none; --w:calc(424*var(--u)); } .window{ left:calc(552*var(--u)); top:calc(112*var(--u)); pointer-events:auto; }
-  .pos-0{ transform:none; } .pos-1{ transform:translate(calc(434*var(--u)),calc(104*var(--u))) scale(.75); } .pos-2{ transform:translate(calc(690*var(--u)),calc(190*var(--u))) scale(.5); opacity:.5; }
+  .pos-0{ transform:none; } .pos-1{ transform:translate(calc(434*var(--u)),calc(104*var(--u))) scale(.75); } .pos-2{ transform:translate(calc(800*var(--u)),calc(190*var(--u))) scale(.5); opacity:.5; }
 }
 
 /* ── a walk through ── */
@@ -275,7 +275,9 @@ html:not(.darshan-over):has(.darshan:not([data-open])) .hero *{ animation-play-s
 .amen-row{ --k:1px; display:flex; gap:20px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; padding:0 var(--pad); margin-top:6px; scrollbar-width:none; } .amen-row::-webkit-scrollbar{ display:none; }
 .amen-row li{ flex:none; scroll-snap-align:center; opacity:0; translate:0 -120px; transition:opacity .9s var(--out) calc(var(--i)*90ms),translate 1.1s var(--out) calc(var(--i)*90ms); } .amen [data-in] li,.amen[data-in] li{ opacity:1; translate:none; }
 .swing{ --kr:calc((var(--rope)*.45)*var(--k)); position:relative; display:block; width:calc(212*var(--k)); height:calc(470*var(--k) + var(--kr)*.4); transform-origin:50% 0; text-align:center; transition:rotate .6s var(--io); }
-.swing-rope{ position:absolute; left:13%; top:0; width:calc(14*var(--k)); height:calc(var(--kr) + 10*var(--k)); background:url(/art/rope.webp) center top/100% auto; } .swing-rope--r{ left:auto; right:13%; }
+.swing-rope{ position:absolute; left:calc(50% - 8*var(--k)); top:0; width:calc(16*var(--k)); height:calc(var(--kr) - 40*var(--k)); background:url(/art/rope.webp) center top/100% auto; filter:drop-shadow(0 4px 6px rgb(0 5 25/.4)); }
+/* the single rope is bound with a whipped silver cord and looped through a gold ring on the card */
+.swing-knot{ position:absolute; z-index:2; left:50%; top:calc(var(--kr) - 46*var(--k)); width:calc(30*var(--k)); height:auto; translate:-50% 0; pointer-events:none; }
 .swing-card{ position:absolute; inset-inline:0; top:var(--kr); height:calc(392*var(--k)); border:2px solid var(--gold); border-radius:10px; overflow:hidden; background:var(--ivory); box-shadow:0 18px 34px rgb(0 5 25/.45); }
 .swing-card img{ width:110.9%; max-width:none; margin-left:-5.45%; height:84%; object-fit:cover; object-position:top; }
 .swing-plate{ position:absolute; inset:auto 0 0; height:16.5%; min-height:54px; background:var(--ivory); color:var(--ink); padding:14px 8px 0; transition:height .6s var(--io); overflow:hidden; } .swing-plate strong{ display:block; font-size:var(--fs-btn); line-height:1.5; font-weight:600; color:var(--maroon); } .swing-plate span{ display:block; margin-top:7px; font-size:var(--fs-small); line-height:1.5; font-weight:500; opacity:0; transition:opacity .5s; }
@@ -400,7 +402,7 @@ html.lenis{ scroll-behavior:auto; }
 .hero-canopy{ translate:calc(var(--gone)*9%) calc(var(--gone)*-14%); }
 .hero-swing{ translate:0 calc(var(--gone)*150*var(--s)); }
 .hero-glow{ scale:calc(1 + var(--gone)*.7); }
-@media (min-width:1024px){ .hero-title,.hero-text,.hero-actions{ translate:0 calc(var(--gone)*-90px); opacity:calc(1.25 - var(--gone)*2.1); } .hero-text{ translate:0 calc(var(--gone)*-60px); } .hero-actions{ translate:0 calc(var(--gone)*-30px); } }
+@media all{ .hero-title,.hero-text,.hero-actions{ translate:0 calc(var(--gone)*-90px); opacity:calc(1.25 - var(--gone)*2.1); } .hero-text{ translate:0 calc(var(--gone)*-60px); } .hero-actions{ translate:0 calc(var(--gone)*-30px); } }
 /* properties: the three jharokhas rise out of the ground, the far ones last */
 .window{ translate:0 calc((1 - var(--e))*var(--w)*.45); rotate:calc((1 - var(--e))*-2deg); }
 .pos-1{ translate:calc((1 - var(--e))*var(--w)*.35) calc((1 - var(--e))*var(--w)*.8); rotate:calc((1 - var(--e))*7deg); }
@@ -416,6 +418,10 @@ html.lenis{ scroll-behavior:auto; }
 .amen-row li{ transform-origin:50% 0; rotate:calc(var(--sway)*(1deg + var(--i)*.14deg)); }
 /* our story: the scene opens out, then stays while the day passes */
 .story-in{ clip-path:inset(0 calc((1 - var(--e))*9%) round calc((1 - var(--e))*60px)); }
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference){
+  .story{ height:270svh; overflow:clip; }
+  .story-in{ position:sticky; top:0; height:100svh; overflow:hidden; } .story-stage{ height:100%; min-height:0; padding-top:calc(var(--head) + 24px); gap:24px; }
+}
 @media (min-width:1024px) and (prefers-reduced-motion:no-preference){
   .story{ height:calc(max(100svh,800*var(--u)) + 170svh); overflow:clip; }
   .story-in{ position:sticky; top:min(0px,calc(100svh - 800*var(--u))); height:max(100svh,calc(800*var(--u))); display:flex; align-items:center; overflow:hidden; }
@@ -436,3 +442,25 @@ main:has(.legal) + .footer{ padding-top:92px; } main:has(.legal) + .footer::afte
 @media (min-width:1024px){ .visit-peacock{ margin-bottom:0; bottom:calc(-84*var(--u)); } }
 
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *,*::before,*::after{ animation:none!important; transition-duration:.01ms!important; transition-delay:0s!important; } .petals,.hero-braj i{ display:none; } .reveal,.word,.amen-row li{ opacity:1; translate:none; rotate:none; } }
+
+/* visit planner: the hovered community card lifts out of the row, its picture breathes in, the others step back */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .choice--photo{ position:relative; z-index:0; transition:transform .55s var(--out),box-shadow .55s var(--out),filter .45s,opacity .45s,border-color .4s; }
+  .choice--photo::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; background:linear-gradient(115deg,transparent 35%,rgb(255 240 200/.45) 50%,transparent 65%) -120% 0/250% 100% no-repeat; transition:opacity .3s; }
+  .choice-photos:has(.choice--photo:hover) .choice--photo:not(:hover){ filter:saturate(.6) brightness(.88); opacity:.8; transform:scale(.96); }
+  .choice--photo:hover{ z-index:2; transform:translateY(-14px) scale(1.09) rotate(-1deg); border-color:var(--gold); box-shadow:0 26px 44px -14px rgb(2 15 51/.55),0 0 0 3px rgb(217 184 113/.55),0 0 34px rgb(217 184 113/.45); }
+  .choice--photo:hover img{ scale:1.14; }
+  .choice--photo:hover span{ color:var(--maroon); letter-spacing:.04em; transition:letter-spacing .4s,color .3s; }
+  .choice--photo:hover::after{ opacity:1; animation:sheen 1.1s var(--out) forwards; }
+  .choice--photo[aria-pressed=true]:hover span{ color:var(--parchment); }
+}
+@keyframes sheen{ to{ background-position:120% 0; } }
+
+/* hero: one painting of Radha Krishna on the swing beneath the tree, its own night melting into the page */
+.hero-tree{ left:auto; right:0; top:calc(var(--head) - 10*var(--s)); width:min(100%,calc(500*var(--s))); transform:translateX(calc(var(--px)*8px)); }
+.hero-tree .living{ -webkit-mask:linear-gradient(90deg,transparent,#000 20%),linear-gradient(#000 86%,transparent 99%); -webkit-mask-composite:source-in; mask:linear-gradient(90deg,transparent,#000 20%) intersect,linear-gradient(#000 86%,transparent 99%); }
+@media (min-width:640px) and (max-width:1023px){ .hero-tree{ width:calc(420*var(--s)); } }
+@media (min-width:1024px){ .hero-tree{ right:0; top:calc(var(--head) - 50*var(--u)); width:calc(610*var(--u)); } .hero-tree .prakat-glow{ inset:10% 0 30% 25%; } }
+
+/* loader: no gold seam running down through the lettering */
+.l-edge{ display:none; }

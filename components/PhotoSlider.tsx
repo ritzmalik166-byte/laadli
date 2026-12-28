@@ -7,9 +7,9 @@ import { Arrow, Photo, Section } from "./ui";
 const slides = [
   { name: "Arrive", text: "A quiet, tree-lined road brings you home.", image: "avenue" },
   { name: "Settle in", text: "Homes that open out to water and evening light.", image: "villa" },
-  { name: "Gather", text: "Tall rooms with space for the whole family.", image: "living" },
+  { name: "Gather", text: "Tall rooms with space for the whole family.", image: "gather" },
   { name: "Be still", text: "A pavilion beside the lotus pond.", image: "pavilion" },
-  { name: "Unwind", text: "A last swim as the sky turns gold.", image: "pool" },
+  { name: "Unwind", text: "A last swim as the sky turns gold.", image: "unwind" },
 ];
 
 export default function PhotoSlider() {
@@ -28,7 +28,7 @@ export default function PhotoSlider() {
             const d = ((i - at + n + 2) % n) - 2; // -2 … 2
             return (
               <figure key={s.name} className="walk-slide" data-d={d} style={{ "--d": d } as React.CSSProperties} aria-hidden={d !== 0} onClick={() => { if (Math.abs(d) === 1) go(d); }}>
-                <Photo name={s.image} alt={s.text} sizes="(min-width:1024px) 64vw, 86vw" />
+                <Photo name={s.image} alt={s.text} w={s.image === "gather" || s.image === "unwind" ? 1961 : undefined} h={s.image === "gather" || s.image === "unwind" ? 802 : undefined} sizes="(min-width:1024px) 64vw, 86vw" />
                 <figcaption><strong>{s.name}</strong><span>{s.text}</span></figcaption>
               </figure>
             );

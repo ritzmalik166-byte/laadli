@@ -35,8 +35,8 @@ export default function Amenities() {
                 onPointerEnter={(e) => { if (e.pointerType === "mouse") setOn(i); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setOn(null); }}
                 onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setOn(i); }} onBlur={() => setOn(null)}
                 onClick={() => { if (slider) to(i); else setOn(i); }}>
-                <span className="swing-rope" /><span className="swing-rope swing-rope--r" />
-                <span className="swing-card"><Photo name={a.image} alt="" sizes="260px" w={1024} h={1536} /><span className="swing-plate"><strong>{a.name}</strong><span>{a.text}</span></span></span>
+                <span className="swing-rope" /><img className="swing-knot" src="/art/knot.svg" width={60} height={92} alt="" draggable={false} />
+                <span className="swing-card"><Photo name={a.image} alt="" sizes="260px" w={442} h={817} /><span className="swing-plate"><strong>{a.name}</strong><span>{a.text}</span></span></span>
               </button>
             </li>
           ))}

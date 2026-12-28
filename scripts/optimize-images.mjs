@@ -5,7 +5,7 @@ import sharp from "sharp";
 const src = (n) => `assets-src/${n}.png`;
 
 // 1. Photographs and scenes → two WebP widths for srcset
-const photos = ["avenue", "pavilion", "radhavan", "shyamavan", "govindvan", "pool", "living", "villa", "radhavan-pavilion", "map", "dawn", "afternoon", "night", "texture", "am-gym", "am-golf", "am-pool", "am-goushala", "am-meditation"];
+const photos = ["avenue", "pavilion", "radhavan", "shyamavan", "govindvan", "pool", "living", "villa", "radhavan-pavilion", "map", "dawn", "afternoon", "night", "texture", "am-gym", "am-golf", "am-pool", "am-goushala", "am-meditation", "gather", "unwind", "prop-govindvan", "prop-shyamavan", "prop-radhavan", "visit-govindvan", "visit-shyamavan", "visit-radhavan"];
 for (const n of photos) {
   const { width } = await sharp(src(n)).metadata();
   await sharp(src(n)).webp({ quality: 82 }).toFile(`public/img/${n}.webp`);
@@ -13,9 +13,9 @@ for (const n of photos) {
 }
 
 // 2. Cut-out artwork (keeps alpha)
-const art = { swing: 1024, peacock: 1536, canopy: 1536, lettering: 1100, pendants: 1100, plate: 560, pearls: 1440, flute: 1920, logo: 136 };
+const art = { swing: 1024, peacock: 1536, canopy: 1536, lettering: 1100, pendants: 1100, plate: 560, pearls: 1440, flute: 1920, logo: 136, tree: 839 };
 for (const [n, w] of Object.entries(art)) await sharp(src(n)).resize({ width: w }).webp({ quality: 86, alphaQuality: 92 }).toFile(`public/art/${n}.webp`);
-await sharp(src("rope")).extract({ left: 302, top: 0, width: 36, height: 1920 }).webp({ quality: 86 }).toFile("public/art/rope.webp");
+await sharp(src("rope")).resize({ width: 36 }).webp({ quality: 86 }).toFile("public/art/rope.webp");
 
 // Silver frame and bell: drop the faint specks left by background removal
 for (const [n, w, box] of [["jharokha-silver", 900], ["bell-silver", 420, { left: 236, top: 0, width: 784, height: 1086 }]]) {
@@ -62,6 +62,7 @@ async function lightMap(n, w) {
 await lightMap("swing", 768);
 await lightMap("peacock", 960);
 await lightMap("canopy", 768);
+await lightMap("tree", 839);
 
 // 4. Icons and share image
 await sharp(src("logo")).resize(192).png().toFile("app/icon.png");

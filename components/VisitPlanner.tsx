@@ -59,7 +59,7 @@ export default function VisitPlanner() {
               <h3 className="t-card" tabIndex={-1}>Which community would you like to see?</h3>
               <div ref={row.ref} className="choice-photos">{properties.map((p) => (
                 <button key={p.slug} type="button" className="choice choice--photo" aria-pressed={community === p.name} onClick={() => { setCommunity(p.name); to(1); }}>
-                  <Photo name={p.image} alt="" sizes="360px" /><span>{p.short}</span>
+                  <Photo name={`visit-${p.slug.replace("laadli-", "")}`} w={400} h={688} alt="" sizes="360px" /><span>{p.short}</span>
                 </button>))}
               </div>
               <SliderControls className="choice-controls" tone="blue" names={properties.map((p) => p.name)} at={row.at} to={row.to} what="community" />

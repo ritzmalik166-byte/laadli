@@ -33,16 +33,9 @@ export default function Hero() {
     <section ref={ref} className="hero" aria-label="Welcome">
       <div className="hero-scene">
         <div className="hero-glow" aria-hidden />
-        <div className="hero-canopy"><LivingArt preset="canopy" width={1536} height={864} alt="" eager /></div>
-        <div className="hero-swing"><div className="prakat-glow" aria-hidden /><div className="prakat"><div className="sway">
-          <img className="art-shadow" src="/art/swing-shadow.webp" width={420} height={630} alt="" />
-          <LivingArt preset="swing" width={1024} height={1536} alt="Radha and Krishna seated together on a golden swing hung with flower garlands" eager />
+        <div className="hero-swing hero-tree"><div className="prakat-glow" aria-hidden /><div className="prakat">
+          <LivingArt preset="tree" width={839} height={1060} alt="Radha and Krishna seated together on a golden swing beneath a tree, a peacock at their feet" eager />
         </div></div>
-        </div>
-        <div className="hero-peacock">
-          <img className="art-shadow" src="/art/peacock-shadow.webp" width={420} height={236} alt="" />
-          <LivingArt preset="peacock" width={1536} height={864} alt="A peacock resting below the swing" eager />
-        </div>
       </div>
       <div className="petals" aria-hidden>{petals.map((p, i) => <i key={i} style={{ left: `${p.left}%`, width: p.size, height: p.size, animationDelay: `${p.delay}s`, animationDuration: `${p.time}s` }} />)}</div>
       <h1 className="hero-title">

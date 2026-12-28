@@ -35,7 +35,7 @@ export default function PropertySlider() {
             const pos = (i - at + n) % n;
             const inner = (
               <>
-                <span className="window-open"><Photo name={p.image} alt={pos ? "" : p.name} sizes="(min-width:1024px) 700px, 140vw" /></span>
+                <span className="window-open"><Photo name={`prop-${p.slug.replace("laadli-", "")}`} w={590} h={721} alt={pos ? "" : p.name} sizes="(min-width:1024px) 700px, 140vw" /></span>
                 <img className="window-frame" src="/art/jharokha-silver.webp" width={900} height={1200} alt="" loading="lazy" draggable={false} />
               </>
             );
