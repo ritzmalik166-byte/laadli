@@ -16,6 +16,7 @@ for (const n of photos) {
 const art = { swing: 1024, peacock: 1536, canopy: 1536, lettering: 1100, pendants: 1100, plate: 560, pearls: 1440, flute: 1920, logo: 136, tree: 1479 };
 for (const [n, w] of Object.entries(art)) await sharp(src(n)).resize({ width: w }).webp({ quality: 86, alphaQuality: 92 }).toFile(`public/art/${n}.webp`);
 await sharp(src("rope")).resize({ width: 36 }).webp({ quality: 86 }).toFile("public/art/rope.webp");
+await sharp(src("vine")).trim().resize({ width: 160 }).webp({ quality: 88, alphaQuality: 92 }).toFile("public/art/vine.webp");
 
 // Silver frame and bell: drop the faint specks left by background removal
 for (const [n, w, box] of [["jharokha-silver", 900], ["bell-silver", 420, { left: 236, top: 0, width: 784, height: 1086 }]]) {
