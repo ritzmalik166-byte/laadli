@@ -5,6 +5,7 @@ import { properties } from "@/lib/properties";
 import { site } from "@/lib/site";
 import { sendEnquiry, validEmail, validPhone } from "@/lib/submit";
 import LivingArt from "./LivingArt";
+import FlyingPeacock from "./FlyingPeacock";
 import { emit, Field, SendFailed } from "./Overlays";
 import { useRow } from "@/lib/hooks";
 import { Photo, Section, SliderControls } from "./ui";
@@ -41,9 +42,11 @@ export default function VisitPlanner() {
 
   return (
     <Section id="visit" className="visit texture" label="Book a site visit">
+      <i className="visit-fill" aria-hidden />
       <div className="visit-peacock">
         <img className="art-shadow" src="/art/peacock-shadow.webp" width={420} height={236} alt="" loading="lazy" />
         <LivingArt preset="peacock" width={1536} height={864} alt="" />
+        <FlyingPeacock />
       </div>
       <div className="stage visit-stage">
         <div className="visit-text">

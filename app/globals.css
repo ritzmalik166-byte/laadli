@@ -443,12 +443,78 @@ html.lenis{ scroll-behavior:auto; }
 .footer::before{ content:""; position:absolute; inset:0; z-index:-1; scale:1 -1; background:url(/img/texture.webp) center bottom/cover; }
 /* the legal pages end on ivory: the ivory hangs over the footer as a row of arches */
 main:has(.legal) + .footer{ padding-top:92px; } main:has(.legal) + .footer::after{ content:""; position:absolute; inset:-1px 0 auto; height:30px; background:radial-gradient(ellipse 30px 28px at 50% 0,var(--ivory) 97%,transparent) center 0/60px 30px repeat-x; }
-/* visit: the peacock walks in */
-.visit-peacock{ translate:calc((var(--e) - 1)*62%) 0; }
+/* visit: the night rises through the ivory of the section above like water filling a bowl, a gold rim on its edge;
+   the peacock flies in with the scroll and lands on its mound; scrolled back, it flies back out */
+.visit-fill{ --k:clamp(0,(var(--e) - .05)*1.2,1); position:absolute; inset:-1px 0 0; z-index:4; pointer-events:none; background:radial-gradient(ellipse calc(var(--k)*150%) calc(var(--k)*165%) at 50% 100%,transparent 97%,rgb(217 184 113/.95) 97.3%,rgb(217 184 113/.35) 98.2%,var(--ivory) 99.2%); }
+.visit-peacock{ z-index:7; pointer-events:none; } /* in flight it passes in front of the card; it never takes a click */
+/* The flight is the painting cut into parts on the painting's own box (scripts/split-peacock.py). ScrollMotion sets --p from 0 to 1
+   as the peacock's place comes up the screen, and every part plays its animation at that point, so the bird moves with the scroll:
+   the ground fades in first, the bird beats its way in from the top right, glides, brakes with its wing flared, touches down and folds
+   the wing exactly where it is painted. At 1 the living art takes over pixel for pixel. Unset (less motion), --p is 1: the painting at rest. */
+.flier{ position:absolute; inset:0; display:none; }
+.flier img,.flier-bird{ position:absolute; inset:0; width:100%; height:100%; }
+.flier-bird{ transform-origin:20% 46%; }
+.flier-wing{ transform-origin:15.6% 37.3%; }
+.flier-wing.far{ filter:brightness(.5) saturate(.85); translate:-1.6% 2%; }
+.flier-train{ transform-origin:26% 38%; }
+html.lenis .flier{ display:block; --at:calc(var(--p,1)*-.999s); opacity:clamp(0,(1 - var(--p,1))*400,1); }
+html.lenis .visit-peacock .living{ opacity:clamp(0,(var(--p,1) - .9975)*400,1); }
+html.lenis .flier-ground{ opacity:clamp(0,var(--p,1)*5,1); }
+html.lenis .flier-bird{ animation:peacock-fly 1s linear paused both; animation-delay:var(--at); will-change:translate,scale,rotate,opacity; }
+html.lenis .flier-wing{ animation:peacock-flap .62s ease-in-out infinite; will-change:transform; }
+html.lenis .flier-wing.far{ animation-delay:-.04s; opacity:clamp(0,var(--amp,0)*3,1); }
+html.lenis .flier-train{ animation:peacock-stream .62s ease-in-out infinite alternate; will-change:transform; }
+/* it comes in from the right over the section along one smooth curve, slowing evenly all the way into its landing */
+@keyframes peacock-fly{
+  0%{ translate:100.00vw -50.00vh; scale:0.5000; rotate:-21.00deg; opacity:0.00; }
+  4%{ translate:93.30vw -46.81vh; scale:0.5256; rotate:-19.06deg; opacity:0.57; }
+  8%{ translate:86.78vw -43.70vh; scale:0.5540; rotate:-17.22deg; opacity:1.00; }
+  12%{ translate:80.47vw -40.67vh; scale:0.5829; rotate:-15.49deg; opacity:1.00; }
+  16%{ translate:74.35vw -37.73vh; scale:0.6119; rotate:-13.87deg; opacity:1.00; }
+  20%{ translate:68.43vw -34.87vh; scale:0.6407; rotate:-12.35deg; opacity:1.00; }
+  24%{ translate:62.72vw -32.10vh; scale:0.6689; rotate:-10.93deg; opacity:1.00; }
+  28%{ translate:57.21vw -29.41vh; scale:0.6965; rotate:-9.61deg; opacity:1.00; }
+  32%{ translate:51.91vw -26.82vh; scale:0.7235; rotate:-8.39deg; opacity:1.00; }
+  36%{ translate:46.83vw -24.32vh; scale:0.7496; rotate:-7.26deg; opacity:1.00; }
+  40%{ translate:41.96vw -21.91vh; scale:0.7748; rotate:-6.23deg; opacity:1.00; }
+  44%{ translate:37.32vw -19.60vh; scale:0.7991; rotate:-5.28deg; opacity:1.00; }
+  48%{ translate:32.90vw -17.39vh; scale:0.8224; rotate:-4.43deg; opacity:1.00; }
+  52%{ translate:28.72vw -15.28vh; scale:0.8446; rotate:-3.66deg; opacity:1.00; }
+  56%{ translate:24.77vw -13.28vh; scale:0.8656; rotate:-2.98deg; opacity:1.00; }
+  60%{ translate:21.06vw -11.38vh; scale:0.8855; rotate:-2.37deg; opacity:1.00; }
+  64%{ translate:17.61vw -9.60vh; scale:0.9041; rotate:-1.85deg; opacity:1.00; }
+  68%{ translate:14.41vw -7.94vh; scale:0.9213; rotate:-1.39deg; opacity:1.00; }
+  72%{ translate:11.49vw -6.40vh; scale:0.9372; rotate:-1.01deg; opacity:1.00; }
+  76%{ translate:8.84vw -4.99vh; scale:0.9516; rotate:-0.70deg; opacity:1.00; }
+  80%{ translate:6.48vw -3.72vh; scale:0.9645; rotate:-0.46deg; opacity:1.00; }
+  84%{ translate:4.44vw -2.59vh; scale:0.9757; rotate:-0.27deg; opacity:1.00; }
+  88%{ translate:2.72vw -1.63vh; scale:0.9851; rotate:-0.14deg; opacity:1.00; }
+  92%{ translate:1.37vw -0.85vh; scale:0.9925; rotate:-0.05deg; opacity:1.00; }
+  96%{ translate:0.42vw -0.28vh; scale:0.9977; rotate:-0.01deg; opacity:1.00; }
+  100%{ translate:0.00vw -0.00vh; scale:1.0000; rotate:-0.00deg; opacity:1.00; }
+}
+/* the wing beats on its own steady rhythm, however fast the page is scrolled; --amp (set with --p) calms the beat
+   as it comes in to land, until the wing rests folded exactly where it is painted */
+@keyframes peacock-flap{ 0%,100%{ transform:rotate(calc(var(--amp,0)*-100deg)) scaleY(calc(1 - var(--amp,0)*.08)); } 50%{ transform:rotate(calc(var(--amp,0)*6deg)) scaleX(calc(1 - var(--amp,0)*.1)); } }
+@keyframes peacock-stream{ from{ transform:skewY(calc(var(--amp,0)*-2deg)) scaleY(calc(1 - var(--amp,0)*.06)); } to{ transform:skewY(calc(var(--amp,0)*1.5deg)) scaleY(calc(1 + var(--amp,0)*.02)); } }
+.planner{ z-index:6; }
 /* its mound reaches down into the footer and melts into the same night, so the two are one ground */
 .visit{ overflow:clip visible; } .footer{ isolation:auto; background:none; } .footer::before{ z-index:-1; } .footer-in,.footer-base{ position:relative; }
-.visit-peacock{ -webkit-mask:linear-gradient(#000 74%,rgb(0 0 0/.72) 83%,rgb(0 0 0/.28) 92%,transparent 99%); mask:linear-gradient(#000 74%,rgb(0 0 0/.72) 83%,rgb(0 0 0/.28) 92%,transparent 99%); margin-bottom:-44px; }
+.visit-peacock .living{ -webkit-mask:linear-gradient(#000 74%,rgb(0 0 0/.72) 83%,rgb(0 0 0/.28) 92%,transparent 99%); mask:linear-gradient(#000 74%,rgb(0 0 0/.72) 83%,rgb(0 0 0/.28) 92%,transparent 99%); } .visit-peacock{ margin-bottom:-44px; }
 @media (min-width:1024px){ .visit-peacock{ margin-bottom:0; bottom:calc(-84*var(--u)); } }
+/* the planner stands up off the ground like a page being lifted towards you, and the words drift slower than the card */
+.planner{ --k:clamp(0,(var(--e) - .08)*1.45,1); transform:perspective(1400px) translateY(calc((1 - var(--k))*90px)) rotateX(calc((1 - var(--k))*18deg)) scale(calc(1 - (1 - var(--k))*.07)); transform-origin:50% 100%; box-shadow:0 calc(var(--k)*30px) calc(var(--k)*60px) calc(var(--k)*-24px) rgb(0 4 20/.6),0 0 calc(var(--k)*44px) rgb(217 184 113/calc(var(--k)*.16)); }
+.visit-text{ translate:0 calc(var(--v)*46px); }
+/* a property page closes the same way: the call to visit rises and settles */
+.prop-close>*{ --k:clamp(0,(var(--e) - .1)*1.5,1); transform:translateY(calc((1 - var(--k))*50px)) scale(calc(1 - (1 - var(--k))*.06)); }
+.prop-close>.btn{ transform:none; translate:0 calc((1 - var(--k))*80px); scale:calc(1 - (1 - var(--k))*.12); }
+/* footer: it rises out of the night as the page ends. Each column comes up out of a soft blur in turn,
+   and a gold line is drawn along the join */
+@property --f{ syntax:"<number>"; inherits:true; initial-value:1; }
+.footer-in>*{ --k:clamp(0,(var(--f) - var(--i)*.1)*1.7,1); opacity:var(--k); translate:0 calc((1 - var(--k))*110px); rotate:calc((1 - var(--k))*-4deg); scale:calc(1 - (1 - var(--k))*.12); transform-origin:0 100%; filter:blur(calc((1 - var(--k))*9px)); }
+.footer-brand .gold{ letter-spacing:calc((1 - var(--k))*.32em); }
+.footer-base::before{ content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgb(217 184 113/.6) 50%,transparent); scale:clamp(0,(var(--f) - .3)*1.8,1) 1; }
+.footer-base>*{ opacity:clamp(0,(var(--f) - .5)*2.2,1); translate:0 calc(clamp(0,1 - (var(--f) - .5)*2.2,1)*40px); }
 
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *,*::before,*::after{ animation:none!important; transition-duration:.01ms!important; transition-delay:0s!important; } .petals,.hero-braj i{ display:none; } .reveal,.word,.amen-row li{ opacity:1; translate:none; rotate:none; } }
 
