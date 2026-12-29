@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EnquireButton, Photo, Section } from "@/components/ui";
+import { Photo, Section } from "@/components/ui";
+import { HeroFilm } from "@/components/HeroFilm";
 import { properties } from "@/lib/properties";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,10 +21,12 @@ export default async function PropertyPage({ params }: Props) {
   return (
     <div className="prop">
       <section className="prop-hero" aria-label={p.name}>
-        <Photo name={p.image} alt={`Artist's impression of ${p.name}`} eager />
+        {p.film
+          ? <HeroFilm src={p.film} label={`Film of ${p.name}`} />
+          : <Photo name={p.image} alt={`Artist's impression of ${p.name}`} eager />}
         <div className="prop-hero-in">
           <div><h1 className="t-section">{p.name}</h1><p className="t-lead silver">{p.subtitle}</p></div>
-          <div className="actions"><EnquireButton community={p.name} className="btn btn--plate">{p.cta}</EnquireButton><Link href="/#properties" className="btn btn--light">Back to properties</Link></div>
+          <div className="actions"><Link href="/#properties" className="btn btn--light">Back to properties</Link></div>
         </div>
       </section>
       <Section id="facts" className="prop-body" label="Overview">
