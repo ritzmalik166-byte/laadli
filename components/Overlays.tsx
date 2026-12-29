@@ -96,8 +96,16 @@ export default function Overlays() {
         </div>
       </Overlay>
 
-      <Overlay open={name === "film"} onClose={() => close("film")} className="film" label="Live in the rhythm of Braj, film">
-        {name === "film" && <video src="/video/braj-film.mp4" poster="/video/braj-film-poster.webp" controls autoPlay playsInline />}
+      <Overlay open={name === "film"} onClose={() => close("film")} className="film" label="Laadli Govindvan walkthrough film">
+        {name === "film" && (
+          <video
+            src="https://otherassets.blob.core.windows.net/rmw/Laadli%20GovindVan%204k%20Walkthrough%20(1)%20(1).mp4"
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+          />
+        )}
       </Overlay>
     </>
   );
