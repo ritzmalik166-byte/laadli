@@ -24,7 +24,7 @@ export default function PropertySlider() {
               <p className="t-small-h gold">{p.tagline}</p>
               <p className="t-body silver">{p.blurb}</p>
               <div className="actions">
-                {p.film && <link rel="prefetch" as="image" href={p.film.replace(".mp4", ".webp")} />}
+                {p.film && <link rel="prefetch" as="image" href={`${p.film}.webp`} />}
                 <Link href={`/properties/${p.slug}/`} className="btn btn--plate">View property</Link>
                 <EnquireButton community={p.name} className="btn btn--light">{p.cta}</EnquireButton>
               </div>
