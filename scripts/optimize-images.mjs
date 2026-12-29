@@ -13,7 +13,7 @@ for (const n of photos) {
 }
 
 // 2. Cut-out artwork (keeps alpha)
-const art = { swing: 1024, peacock: 1536, canopy: 1536, lettering: 1100, pendants: 1100, plate: 560, pearls: 1440, flute: 1920, logo: 136, tree: 839 };
+const art = { swing: 1024, peacock: 1536, canopy: 1536, lettering: 1100, pendants: 1100, plate: 560, pearls: 1440, flute: 1920, logo: 136, tree: 1479 };
 for (const [n, w] of Object.entries(art)) await sharp(src(n)).resize({ width: w }).webp({ quality: 86, alphaQuality: 92 }).toFile(`public/art/${n}.webp`);
 await sharp(src("rope")).resize({ width: 36 }).webp({ quality: 86 }).toFile("public/art/rope.webp");
 

@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-import LivingArt from "./LivingArt";
 import { emit } from "./Overlays";
 import { prefersStill } from "@/lib/hooks";
 
@@ -33,8 +32,10 @@ export default function Hero() {
     <section ref={ref} className="hero" aria-label="Welcome">
       <div className="hero-scene">
         <div className="hero-glow" aria-hidden />
-        <div className="hero-swing hero-tree"><div className="prakat-glow" aria-hidden /><div className="prakat">
-          <LivingArt preset="tree" width={839} height={1060} alt="Radha and Krishna seated together on a golden swing beneath a tree, a peacock at their feet" eager />
+        <div className="hero-swing hero-tree"><div className="prakat">
+          <div className="living" style={{ aspectRatio: "1479/1666" }}>
+            <img src="/art/tree.webp" width={1479} height={1666} alt="Radha and Krishna seated together on a golden swing beneath a tree, a peacock at their feet" loading="eager" fetchPriority="high" />
+          </div>
         </div></div>
       </div>
       <div className="petals" aria-hidden>{petals.map((p, i) => <i key={i} style={{ left: `${p.left}%`, width: p.size, height: p.size, animationDelay: `${p.delay}s`, animationDuration: `${p.time}s` }} />)}</div>
