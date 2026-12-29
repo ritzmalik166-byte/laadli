@@ -17,7 +17,9 @@ export default function FlyingPeacock() {
       <div className="flier-bird">
         {part("wing", "flier-wing far")}
         {part("train", "flier-train")}
+        {part("train-whole", "flier-train flier-whole")}
         {part("body", "flier-body")}
+        {part("body-whole", "flier-body flier-whole")}
         {part("wing", "flier-wing near")}
       </div>
     </div>

@@ -35,7 +35,7 @@ export function Section({ id, className, children, label }: { id: string; classN
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current!;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.dataset.in = ""; io.disconnect(); } }, { threshold: 0, rootMargin: "0px 0px -22% 0px" });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.dataset.in = ""; io.disconnect(); } }, { threshold: 0, rootMargin: "0px 0px -30% 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);

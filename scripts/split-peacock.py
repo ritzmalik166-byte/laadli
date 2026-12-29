@@ -63,8 +63,10 @@ k = (A * body_m * (1 - wing_m) / np.maximum(body_alpha, 1))[:, :, None]
 body_rgb = (rgb * k + back * (1 - k)).astype(np.uint8)
 
 save("body", body_rgb, body_alpha * fade)
+save("body-whole", body_rgb, body_alpha)              # unfaded, for the flight: the legs and train stay whole in the air
 save("wing", rgb, A * wing_m)
 save("train", rgb, A * train_m * fade)
+save("train-whole", rgb, A * train_m)
 
 # The ground it lands on, with nothing of the bird left in it.
 shape = np.maximum(np.maximum(poly(BODY), wing_m), train_m)

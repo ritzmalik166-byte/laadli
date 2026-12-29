@@ -32,7 +32,8 @@ const CAST: [section: string, kind: Kind, parts: string, soft?: number][] = [
   [".plan", "e", ".plan-map>img,.marker"],
   [".story", "e", ".story-in"],
   [".loc", "e", ".pearls,.flute>img,.hole"],
-  [".visit", "e", ".visit-fill,.planner", 1.4],
+  [".visit", "e", ".visit-fill", 0.95],
+  [".visit", "e", ".planner", 1.4],
   [".visit", "v", ".visit-text", 2],
   [".prop-close", "e", ".prop-close>*", 1.6],
   [".footer", "f", "", 1.5],
@@ -102,10 +103,10 @@ export default function ScrollMotion() {
         // from when the night starts rising into the section until the peacock's place is nearly all on screen
         // (on narrow screens the card stands between, so from when the peacock's place is a screen away)
         const r = bird.getBoundingClientRect(), sec = birdSec?.getBoundingClientRect().top ?? r.top;
-        const done = innerWidth >= 1024 ? vh * 0.9 - sec : vh * 1.12 - r.top, left = r.top - (vh - Math.min(r.height, vh) * 0.95);
+        const done = innerWidth >= 1024 ? vh * 1.1 - sec : vh * 1.3 - r.top, left = r.top - (vh - Math.min(r.height, vh) * 0.95);
         birdAim = done <= 0 ? 0 : left <= 0 ? 1 : done / (done + left);
         if (birdNow < 0) birdNow = birdAim;
-        birdNow += (birdAim - birdNow) * (1 - Math.exp(-1.9 * dt / 1000));
+        birdNow += (birdAim - birdNow) * (1 - Math.exp(-1.15 * dt / 1000));
         if (Math.abs(birdAim - birdNow) < 0.0003) birdNow = birdAim;
         const s = birdNow.toFixed(4);
         if (s !== birdLast) {
