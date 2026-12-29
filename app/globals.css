@@ -31,12 +31,19 @@ a{ color:inherit; text-decoration:none; }
 .gold{ color:var(--gold); } .silver{ color:var(--silver); } .dusk{ color:var(--dusk); } .maroon{ color:var(--maroon); } .bronze{ color:var(--bronze); }
 
 .btn{ display:inline-flex; align-items:center; justify-content:center; padding:11px 24px; border:1.5px solid; border-radius:4px; font-size:var(--fs-btn); line-height:1.5; font-weight:600; white-space:nowrap; transition:background-color .25s ease-out,color .25s ease-out,border-color .25s ease-out,box-shadow .25s ease-out,transform .25s ease-out; }
+.btn{ position:relative; isolation:isolate; overflow:hidden; }
+.btn::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(100deg,#b98a35,#f3dc9c 38%,#d9b871 62%,#a97a2a); transform:scaleX(0); transform-origin:100% 50%; transition:transform .55s var(--out); }
+.btn::after{ content:""; position:absolute; inset:-20% auto -20% 0; width:40%; z-index:-1; translate:-160% 0; background:linear-gradient(100deg,transparent,rgb(255 255 255/.55),transparent); transform:skewX(-20deg); pointer-events:none; }
+.btn--gold::before{ display:none; }
+@media (prefers-reduced-motion:reduce){ .btn::after{ display:none; } .btn:hover{ transform:none !important; } }
 .btn:active{ transform:translateY(1px); } .btn:disabled{ opacity:.65; cursor:progress; }
 .btn--plate{ background:var(--ivory); color:var(--maroon); border-color:var(--gold); } .btn--maroon{ background:var(--maroon); color:var(--parchment); border-color:var(--maroon); }
 .btn--light{ color:var(--parchment); border-color:var(--silver); } .btn--dark{ color:var(--royal); border-color:var(--royal); } .btn--wide{ width:100%; }
 @media (hover:hover){
-  .btn--plate:hover{ background:var(--maroon); color:var(--parchment); } .btn--light:hover{ background:var(--parchment); color:var(--maroon); border-color:var(--parchment); }
-  .btn--maroon:hover:not(:disabled){ background:#93283a; border-color:var(--gold); } .btn--dark:hover{ background:var(--royal); color:var(--parchment); }
+  /* gold, as on the gold button: it sweeps in from the left, a streak of light crosses it and the button lifts */
+  .btn:not(.btn--gold):hover:not(:disabled){ color:var(--ink); border-color:#f1dba0; transform:translateY(-2px); box-shadow:0 8px 24px rgb(128 89 28/.35),inset 0 1px 0 rgb(255 255 255/.5); }
+  .btn:not(.btn--gold):hover:not(:disabled)::before{ transform:scaleX(1); transform-origin:0 50%; }
+  .btn:hover:not(:disabled)::after{ translate:260% 0; transition:translate .9s var(--out); }
 }
 .actions{ display:flex; flex-wrap:wrap; gap:12px; }
 .arrow{ width:56px; height:56px; flex:none; border-radius:50%; border:1.5px solid var(--gold); display:grid; place-items:center; transition:transform .25s ease-out,box-shadow .25s ease-out; }
@@ -514,3 +521,4 @@ main:has(.legal) + .footer{ padding-top:92px; } main:has(.legal) + .footer::afte
 .hero-tree .jhula{ transform-origin:78.43% 2.4%; animation:jhula 5.2s ease-in-out infinite alternate; will-change:rotate; }
 @keyframes jhula{ from{ rotate:-1.8deg; } to{ rotate:1.8deg; } }
 @media (prefers-reduced-motion:reduce){ .hero-tree .jhula{ animation:none; } }
+.props-controls .bars{ display:none; }
