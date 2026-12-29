@@ -556,3 +556,7 @@ main:has(.legal) + .footer{ padding-top:92px; } main:has(.legal) + .footer::afte
   .slider-controls{ justify-content:center; width:100%; margin-inline:auto; }
 }
 @media (max-width:1023px){ .plan-step>.choice-photos{ gap:30%; } }
+
+/* header slides away while scrolling down and returns on scroll up */
+.header{ transition:--tone .6s ease-out,translate .4s cubic-bezier(.2,.7,.2,1); }
+.header[data-hidden]{ translate:0 -130%; }

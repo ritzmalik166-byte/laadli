@@ -6,6 +6,21 @@ import { nav, site } from "@/lib/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  // Slides away while scrolling down, comes back on any scroll up.
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = scrollY, raf = 0;
+    const check = () => {
+      raf = 0;
+      const y = scrollY, d = y - last;
+      if (Math.abs(d) < 6) return;
+      setHidden(d > 0 && y > 120);
+      last = y;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => { removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
@@ -30,7 +45,7 @@ export default function Header() {
     return () => { cancelAnimationFrame(raf); day.disconnect(); removeEventListener("scroll", ask); removeEventListener("resize", ask); };
   }, [path]);
   return (
-    <header ref={bar} className="header" data-open={open || undefined}>
+    <header ref={bar} className="header" data-open={open || undefined} data-hidden={(hidden && !open) || undefined}>
       <Link href="/" className="header-logo" aria-label="Laadli Group, home" onClick={() => setOpen(false)}><img src="/art/logo.webp" width={68} height={68} alt="" /></Link>
       <nav id="menu" className="menu" aria-label="Main">
         {nav.map((n) => <Link key={n.href} href={n.href} className="plate" onClick={() => setOpen(false)}><span>{n.label}</span></Link>)}
