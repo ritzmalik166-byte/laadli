@@ -101,18 +101,17 @@ void main(){
   vec3 H=normalize(L+vec3(0.,0.,1.));
   float nh=max(dot(n,H),0.);
   float glint=.75+.25*sin(t*1.7+uv.x*31.+uv.y*23.);
-  col+=vec3(1.,.8,.46)*pow(nh,34.)*metal*.42*glint*(.35+lum);
+  col+=vec3(1.,.8,.46)*pow(nh,34.)*metal*.42*glint*(.35+lum)*${preset === "peacock" ? ".15" : "1."};
   col+=col*pow(nh,9.)*.16*(1.-metal);
   // cool rim from the night sky
   float rim=pow(1.-n.z,2.6)*max(0.,dot(n.xy,vec2(.85,-.35)));
-  col+=vec3(.34,.48,.86)*rim*.42;
+  col+=vec3(.34,.48,.86)*rim*${preset === "peacock" ? ".12" : ".42"};
   ${preset === "peacock" ? `
   // feathers shift colour with the angle of the light
   float blue=smoothstep(.02,.22,max(col.b,col.g*.9)-col.r);
   float ph=dot(n.xy,key)*3.2+uv.x*7.-uv.y*4.+t*.45;
   vec3 iri=.5+.5*cos(ph+vec3(2.6,.4,-1.2));
-  col=mix(col,col*(.72+iri*.75),blue*.48);
-  col+=iri*vec3(.02,.12,.16)*blue*pow(nh,6.)*.9;` : ""}
+  col=mix(col,col*(.9+iri*.2),blue*.25);` : ""}
   col+=(hash(gl_FragCoord.xy+fract(t)*61.)-.5)*.022;
   gl_FragColor=vec4(clamp(col,0.,1.)*c.a,c.a);
 }`;
