@@ -5,8 +5,8 @@ import { scrollToY } from "./ScrollMotion";
 import { Photo, Section } from "./ui";
 
 const times = [
-  { name: "Dawn", image: "dawn", title: "The day starts by the Yamuna", text: "Temple bells, mist on the river and a slow first cup of tea. Morning in Vrindavan has its own pace, and our communities keep to it.", alt: "Temples and ghats on the Yamuna at dawn" },
-  { name: "Afternoon", image: "afternoon", title: "Shade, verandahs and open doors", text: "Kadamba trees cool the walkways while children play and elders rest. Every home has a green corner close by.", alt: "Garden homes with kadamba trees and peacocks in the afternoon" },
+  { name: "Dawn", image: "dawn", title: "Mornings in Vrindavan Have Their Own Rhythm", text: "Temple bells, mist on the river and a slow first cup of tea. Morning in Vrindavan has its own rhythm. That spirit inspires the approach to planning at Govindvan.", alt: "Temples and ghats on the Yamuna at dawn" },
+  { name: "Afternoon", image: "afternoon", title: "The Spaces Between Homes Matter, Too", text: "Kadamba trees cool the walkways while children play and elders rest. Every home has a green corner close by.", alt: "Garden homes with kadamba trees and peacocks in the afternoon" },
   { name: "Night", image: "night", title: "Lamps on the water", text: "The evening aarti ends, the lamps drift past and the family comes home. A home is not just a place to live. It is a place to belong.", alt: "Lamps drifting on the Yamuna at night" },
 ];
 
@@ -45,7 +45,7 @@ export default function Story() {
             <div className="story-copies">
               {times.map((t, i) => <article key={t.name} data-on={i === at || undefined} data-side={i < at ? "left" : "right"} inert={i !== at}><h2 className="t-card maroon">{t.title}</h2><p className="t-body">{t.text}</p></article>)}
             </div>
-            <p className="t-small bronze">5+ projects delivered since 2010</p>
+            <p className="t-small bronze">5 Projects Delivered</p>
           </div>
           <div className="story-time reveal">
             <i className="story-line" /><i className="story-knob" />

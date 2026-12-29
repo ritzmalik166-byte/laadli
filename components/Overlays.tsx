@@ -91,7 +91,7 @@ export default function Overlays() {
         <div className="thanks-body">
           <span className="pendant pendant--temple" aria-hidden />
           <h2 className="t-card">Thank you. We will call you soon.</h2>
-          <p className="t-body dusk">Our team in Vrindavan will help you plan the visit around your day.</p>
+          <p className="t-body dusk">Our team will contact you to discuss your selected project and confirm the next steps.</p>
           <button type="button" className="btn btn--maroon" onClick={() => close("thanks")}>Back to the website</button>
         </div>
       </Overlay>

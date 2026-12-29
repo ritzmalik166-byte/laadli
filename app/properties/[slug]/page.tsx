@@ -42,7 +42,7 @@ export default async function PropertyPage({ params }: Props) {
         <Section id="nearby" className="prop-near texture" label="Amenities and connections">
           <div className="prop-near-in">
             <div className="reveal"><h2 className="t-section">What is close by</h2>
-              <ul className="near-list">{p.nearby.map((n) => <li key={n.place}><span>{n.place}</span><b>{n.minutes} min</b></li>)}</ul>
+              <ul className="near-list">{p.nearby.map((n) => <li key={n.place}><span>{n.place}</span>{n.minutes != null && <b>{n.minutes} min</b>}</li>)}</ul>
               <p className="t-small silver">Travel times are approximate.</p>
               <a className="btn btn--light" href={p.directions} target="_blank" rel="noopener">Get directions</a></div>
             <div className="reveal"><h2 className="t-section">Planned amenities</h2>
@@ -57,7 +57,7 @@ export default async function PropertyPage({ params }: Props) {
           <div className="reveal">{p.faqs.map((f) => <details key={f.q} name="faq"><summary className="t-small-h">{f.q}</summary><p className="t-body dusk">{f.a}</p></details>)}</div>
         </Section>
       )}
-      <Section id="closing" className="prop-close texture" label="Book a visit"><h2 className="t-section reveal">See {p.name} in person</h2><Link href="/#visit" className="btn btn--plate">Book a site visit</Link></Section>
+      <Section id="closing" className="prop-close texture" label="Book a visit"><h2 className="t-section reveal">{p.slug === "laadli-radhavan" ? "Be Among the First to Discover Radhavan" : `See ${p.name} in person`}</h2><Link href="/#visit" className="btn btn--plate">{p.slug === "laadli-radhavan" ? "Register Interest" : "Book a site visit"}</Link></Section>
     </div>
   );
 }

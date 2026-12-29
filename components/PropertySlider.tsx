@@ -15,7 +15,7 @@ export default function PropertySlider() {
   return (
     <Section id="properties" className="props texture" label="Properties">
       <div ref={ref} className="stage props-stage" {...swipe}>
-        <h2 className="t-small-h silver props-head"><Words>Find the right address</Words></h2>
+        <h2 className="t-small-h silver props-head"><Words>Two Sacred Destinations. A Place to Make Your Own.</Words></h2>
         <div className="props-texts reveal">
           {properties.map((p, i) => (
             <article key={p.slug} className="props-text" data-on={i === at || undefined} data-side={i < at ? "left" : "right"} inert={i !== at}>

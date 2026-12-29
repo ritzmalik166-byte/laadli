@@ -27,7 +27,7 @@ export default function Amenities() {
   return (
     <Section id="amenities" className="amen texture" label="Amenities">
       <div className="stage amen-stage">
-        <div className="amen-text"><h2 className="t-section"><Words>Life beyond your front door</Words></h2><p className="t-body silver reveal"><span className="hint-hover">Move over a swing to set it moving.</span><span className="hint-touch">Swipe through the swings.</span></p></div>
+        <div className="amen-text"><h2 className="t-section"><Words>What Life Beyond Your Plot Could Look Like</Words></h2><p className="t-body silver reveal"><span className="hint-hover">Move over a swing to set it moving.</span><span className="hint-touch">Swipe through the swings.</span></p></div>
         <ul ref={ref} className="amen-row">
           {items.map((a, i) => (
             <li key={a.name} style={{ "--rope": a.rope, "--i": i } as React.CSSProperties}>

@@ -6,7 +6,7 @@ export type Property = {
   about?: { title: string; paragraphs: string[] };
   highlights?: { title: string; text: string }[];
   amenities?: string[];
-  nearby?: { place: string; minutes: number }[];
+  nearby?: { place: string; minutes?: number }[];
   directions?: string;
   faqs?: { q: string; a: string }[];
 };
@@ -17,20 +17,20 @@ const prices = "Plot sizes, current availability and pricing are shared by our s
 export const properties: Property[] = [
   {
     slug: "laadli-govindvan", short: "Govindvan", name: "Laadli Govindvan",
-    tagline: "Residential plots in Vrindavan, Mathura",
-    blurb: "A gated plotted community behind a carved sandstone entrance, close to the temples of Vrindavan.",
+    tagline: "Gated Residential Plotted Township | Vrindavan",
+    blurb: "A landmark gated residential plotted township on the VIP Road–Sunrakh Road corridor of Vrindavan.",
     cta: "Enquire now", image: "govindvan",
-    subtitle: "Residential plots, Vrindavan, Mathura",
-    description: "A gated plotted community behind a carved sandstone entrance, with royal palm avenues and the temples of Vrindavan close by.",
+    subtitle: "Gated Residential Plotted Township | Vrindavan, Mathura",
+    description: "A landmark gated residential plotted township located in the VIP Road–Sunrakh Road corridor of Vrindavan.",
     gallery: ["avenue", "villa", "pool"],
-    facts: [{ label: "Type", value: "Residential plots" }, { label: "Location", value: "Vrindavan, Mathura" }, { label: "Status", value: "Ask us for availability" }, developer],
-    about: { title: "A community for meaningful life", paragraphs: [
+    facts: [{ label: "Type", value: "Gated Residential Plotted Township" }, { label: "Location", value: "Vrindavan, Mathura" }, { label: "Status", value: "Ask us for availability" }, developer],
+    about: { title: "For Those Who Want More Than a Visit to Vrindavan", paragraphs: [
       "Laadli Govindvan is a landmark gated residential plotted township by Laadli Group, strategically located in the prime VIP Road–Sunrakh Road corridor of Vrindavan.",
       "Envisioned as a residential sanctuary rooted in the spiritual soil of Vrindavan, it is a place where life slows down, where mornings begin with calm, and where the surroundings gently encourage mindful living. Wide internal roads, open green stretches and an uncluttered layout ensure that the land feels open and alive, never crowded, never rushed.",
     ] },
     highlights: [
       { title: "Spiritually enriched planning", text: "A thoughtfully designed layout inspired by the calm, order and timeless rhythm of Vrindavan." },
-      { title: "Nature-led design", text: "Homes and pathways planned around greenery and open skies, allowing nature to breathe freely." },
+      { title: "Nature-led design", text: "Residential plots and landscaped pathways thoughtfully planned around greenery and open spaces." },
       { title: "Connected yet secluded", text: "Well connected to essential routes, while remaining gently distanced from noise and congestion." },
       { title: "Freedom to create your home", text: "Open plots that allow you to build at your own pace, guided by intention rather than urgency." },
     ],
@@ -63,14 +63,14 @@ export const properties: Property[] = [
     ] },
     highlights: [
       { title: "Nature-led design", text: "Green avenues, gardens and open skies planned into every part of the township." },
-      { title: "Sacred surroundings", text: "Minutes from Shree Khatu Shyam Ji and a wider circuit of revered shrines." },
+      { title: "Sacred surroundings", text: "Connected to Shree Khatu Shyam Ji and other regional pilgrimage destinations." },
       { title: "Peaceful way of living", text: "A calm, gated community where space, silence and balance shape everyday life." },
       { title: "Well-connected location", text: "On the NH-52 Jaipur–Sikar Highway, close to rail, schools and healthcare." },
     ],
     amenities: ["Landscape garden", "Kids’ play area", "24×7 security", "Swimming pool", "Open gym", "Meditation centre"],
     nearby: [
       { place: "Shree Shyam Dwar", minutes: 2 }, { place: "Novanta Multi Speciality Hospital", minutes: 2 }, { place: "Shree Khatu Shyam Mandir", minutes: 5 },
-      { place: "Baori Railway Station", minutes: 5 }, { place: "Shree Shyam Kund", minutes: 10 }, { place: "Jeen Mata Mandir", minutes: 10 }, { place: "Harshnath Temple", minutes: 10 },
+      { place: "Baori Railway Station", minutes: 5 }, { place: "Shree Shyam Kund", minutes: 10 }, { place: "Jeen Mata Mandir" }, { place: "Harshnath Temple" },
     ],
     directions: "https://www.google.com/maps/search/?api=1&query=Shree+Shyam+Dwar+Khatu+Shyam+Ji+Rajasthan",
     faqs: [
@@ -83,11 +83,11 @@ export const properties: Property[] = [
   {
     slug: "laadli-radhavan", short: "Radhavan", name: "Laadli Radhavan",
     tagline: "Coming soon in Vrindavan",
-    blurb: "Our next community in the land of Shri Krishna. Pre-launch registrations are open.",
+    blurb: "An upcoming Laadli development in Vrindavan. Register your interest to receive project updates.",
     cta: "Register interest", image: "radhavan",
     subtitle: "Coming soon, Vrindavan, Uttar Pradesh",
-    description: "Our next community in the land of Shri Krishna. Register now to hear about plans and prices first.",
+    description: "An upcoming development by Laadli Group in Vrindavan. Register your interest to receive official project announcements.",
     gallery: ["villa", "radhavan-pavilion", "pool"],
-    facts: [{ label: "Type", value: "Coming soon" }, { label: "Location", value: "Vrindavan, Uttar Pradesh" }, { label: "Status", value: "Pre-launch registrations open" }, developer],
+    facts: [{ label: "Type", value: "To Be Announced" }, { label: "Location", value: "Vrindavan, Uttar Pradesh" }, { label: "Status", value: "Coming Soon" }, developer],
   },
 ];

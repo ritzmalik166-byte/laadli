@@ -47,8 +47,8 @@ export default function VisitPlanner() {
       </div>
       <div className="stage visit-stage">
         <div className="visit-text">
-          <h2 className="t-section"><Words>Come and see it for yourself</Words></h2>
-          <p className="t-lead silver reveal">Three quick steps and your visit is planned. Prefer to talk? Call us.</p>
+          <h2 className="t-section"><Words>See the Land. Imagine What You Could Build.</Words></h2>
+          <p className="t-lead silver reveal">Tell us when you would like to visit. Our team will confirm the date and details. Prefer to talk? Call us.</p>
           <a className="t-card gold reveal" href={site.phone.href}>{site.phone.display}</a>
         </div>
         <div ref={panel} className="planner reveal">
@@ -56,7 +56,7 @@ export default function VisitPlanner() {
           <p className="t-small bronze" aria-live="polite">Step {step + 1} of 3</p>
           <div className="planner-steps">
             <div {...pane(0)}>
-              <h3 className="t-card" tabIndex={-1}>Which community would you like to see?</h3>
+              <h3 className="t-card" tabIndex={-1}>Which project are you interested in?</h3>
               <div ref={row.ref} className="choice-photos">{properties.map((p) => (
                 <button key={p.slug} type="button" className="choice choice--photo" aria-pressed={community === p.name} onClick={() => { setCommunity(p.name); to(1); }}>
                   <Photo name={`visit-${p.slug.replace("laadli-", "")}`} w={400} h={688} alt="" sizes="360px" /><span>{p.short}</span>
@@ -65,7 +65,7 @@ export default function VisitPlanner() {
               <SliderControls className="choice-controls" tone="blue" names={properties.map((p) => p.name)} at={row.at} to={row.to} what="community" />
             </div>
             <div {...pane(1)}>
-              <h3 className="t-card" tabIndex={-1}>When suits you best?</h3>
+              <h3 className="t-card" tabIndex={-1}>When would you prefer to visit?</h3>
               <div className="choice-times">{slots.map((s) => <button key={s} type="button" className="choice" aria-pressed={slot === s} onClick={() => { setSlot(s); to(2); }}>{s}</button>)}</div>
             </div>
             <form {...pane(2)} onSubmit={submit} noValidate>
@@ -77,7 +77,7 @@ export default function VisitPlanner() {
               </div>
               <input className="honey" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden />
               {status === "failed" && <SendFailed />}
-              <button className="btn btn--maroon btn--wide" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Book my visit"}</button>
+              <button className="btn btn--maroon btn--wide" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Request a Site Visit"}</button>
             </form>
           </div>
           <button type="button" className="planner-back" data-on={step > 0 || undefined} disabled={!step} onClick={() => to(step - 1)}>Back</button>

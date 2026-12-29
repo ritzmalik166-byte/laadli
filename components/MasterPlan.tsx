@@ -49,7 +49,7 @@ export default function MasterPlan() {
         )}
       </div>
       <div className="plan-panel reveal">
-        <h2 className="t-card">Fly over the master plan</h2>
+        <h2 className="t-card">Explore the Govindvan Master Plan</h2>
         <div className="plan-list">{places.map((m, i) => <button key={m.name} type="button" aria-current={i === at || undefined} onClick={() => setAt(i)}>{m.name}</button>)}</div>
         <div className="plan-arrows"><Arrow dir="prev" tone="blue" label="Previous place" onClick={() => go(-1)} /><Arrow dir="next" tone="blue" label="Next place" onClick={() => go(1)} /></div>
         <p className="t-mini dusk">Illustration of Laadli Govindvan. Final layout as per approved plans.</p>

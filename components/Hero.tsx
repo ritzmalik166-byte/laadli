@@ -4,7 +4,7 @@ import { emit } from "./Overlays";
 import { prefersStill } from "@/lib/hooks";
 
 const facts = [
-  { key: "location", label: "Location", lines: ["Chandrodaya", "Temple Road"] },
+  { key: "location", label: "Projects", lines: ["5 Projects", "Delivered"] },
   { key: "tree", label: "Developed", lines: ["50+ acres of", "thoughtful land"] },
   { key: "family", label: "Community", lines: ["1200+", "happy families"] },
   { key: "progress", label: "In progress", lines: ["10+ acres under", "construction"] },
@@ -44,9 +44,9 @@ export default function Hero() {
         <span>Live in the rhythm of</span>
         <span className="hero-braj"><img src="/art/lettering.webp" width={1100} height={733} alt="Braj" /><i aria-hidden /></span>
       </h1>
-      <p className="hero-text t-lead">Contemporary homes in the land of Shri Krishna, shaped by the calm of the Yamuna, the colours of the peacock and the timeless spirit of Vrindavan.</p>
+      <p className="hero-text t-lead">Explore thoughtfully planned residential plotted developments in Vrindavan and Khatu Shyam Ji, where spiritual heritage meets the freedom to shape a future of your own.</p>
       <div className="hero-actions">
-        <a href="#properties" className="btn btn--plate">Explore the residences</a>
+        <a href="#properties" className="btn btn--plate">Explore Our Projects</a>
         <button type="button" className="btn btn--light" onClick={() => emit("film")}>Watch the film</button>
       </div>
       <ul className="hero-facts">

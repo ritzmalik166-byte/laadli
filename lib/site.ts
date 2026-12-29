@@ -4,7 +4,7 @@ export const site = {
   legalName: "Laadli Infra Private Limited",
   url: "https://www.laadligroup.com",
   description:
-    "Contemporary homes in the land of Shri Krishna, shaped by the calm of the Yamuna, the colours of the peacock and the timeless spirit of Vrindavan.",
+    "Explore thoughtfully planned residential plotted developments in Vrindavan and Khatu Shyam Ji, where spiritual heritage meets the freedom to shape a future of your own.",
   phone: { display: "+91 70370 30598", href: "tel:+917037030598" },
   email: "info@laadligroup.com",
   map: "https://maps.app.goo.gl/hM65YTwyVA24okzZ6",
