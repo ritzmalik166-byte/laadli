@@ -447,7 +447,7 @@ main:has(.legal) + .footer{ padding-top:92px; } main:has(.legal) + .footer::afte
    the peacock flies in with the scroll and lands on its mound; scrolled back, it flies back out */
 /* it grows on an S-curve (starts gently, finishes gently) and trails the scroll softly, so it never jumps or stops dead;
    the gold rim is a little wider than a hairline so it doesn't shimmer as it grows */
-.visit-fill{ --t:clamp(0,(var(--e) - .03)/.92,1); --k:calc(var(--t)*var(--t)*(3 - 2*var(--t))); position:absolute; inset:-1px 0 0; z-index:4; pointer-events:none; background:radial-gradient(ellipse calc(var(--k)*150%) calc(var(--k)*165%) at 50% 100%,transparent 96.4%,rgb(217 184 113/.95) 97.2%,rgb(217 184 113/.4) 98.3%,var(--ivory) 99.6%); }
+.visit-fill{ --t:clamp(0,var(--e),1); --k:calc(var(--t)*var(--t)*(3 - 2*var(--t))); position:absolute; inset:-1px 0 0; z-index:4; pointer-events:none; background:radial-gradient(ellipse calc(var(--k)*150%) calc(var(--k)*165%) at 50% 100%,transparent 96.4%,rgb(217 184 113/.95) 97.2%,rgb(217 184 113/.4) 98.3%,var(--ivory) 99.6%); }
 .visit-peacock{ z-index:7; pointer-events:none; } /* in flight it passes in front of the card; it never takes a click */
 /* The flight is the painting cut into parts on the painting's own box (scripts/split-peacock.py). ScrollMotion sets --p from 0 to 1
    as the peacock's place comes up the screen, and every part plays its animation at that point, so the bird moves with the scroll:
@@ -506,7 +506,8 @@ html.lenis .flier-train{ animation:peacock-stream .85s ease-in-out infinite alte
 .visit-peacock .living{ -webkit-mask:linear-gradient(#000 74%,rgb(0 0 0/.72) 83%,rgb(0 0 0/.28) 92%,transparent 99%); mask:linear-gradient(#000 74%,rgb(0 0 0/.72) 83%,rgb(0 0 0/.28) 92%,transparent 99%); } .visit-peacock{ margin-bottom:-44px; }
 @media (min-width:1024px){ .visit-peacock{ margin-bottom:0; bottom:calc(-84*var(--u)); } }
 /* the planner stands up off the ground like a page being lifted towards you, and the words drift slower than the card */
-.planner{ --k:clamp(0,(var(--e) - .08)*1.45,1); transform:perspective(1400px) translateY(calc((1 - var(--k))*90px)) rotateX(calc((1 - var(--k))*18deg)) scale(calc(1 - (1 - var(--k))*.07)); transform-origin:50% 100%; box-shadow:0 calc(var(--k)*30px) calc(var(--k)*60px) calc(var(--k)*-24px) rgb(0 4 20/.6),0 0 calc(var(--k)*44px) rgb(217 184 113/calc(var(--k)*.16)); }
+/* the card waits until the night is well on its way, then rises slowly from lower down and eases to a stop */
+.planner{ --q:clamp(0,(var(--e) - .3)/.66,1); --k:calc(var(--q)*var(--q)*(3 - 2*var(--q))); opacity:clamp(0,var(--q)*2.5,1); transform:perspective(1400px) translateY(calc((1 - var(--k))*160px)) rotateX(calc((1 - var(--k))*22deg)) scale(calc(1 - (1 - var(--k))*.09)); transform-origin:50% 100%; box-shadow:0 calc(var(--k)*30px) calc(var(--k)*60px) calc(var(--k)*-24px) rgb(0 4 20/.6),0 0 calc(var(--k)*44px) rgb(217 184 113/calc(var(--k)*.16)); }
 .visit-text{ translate:0 calc(var(--v)*46px); }
 /* a property page closes the same way: the call to visit rises and settles */
 .prop-close>*{ --k:clamp(0,(var(--e) - .1)*1.5,1); transform:translateY(calc((1 - var(--k))*50px)) scale(calc(1 - (1 - var(--k))*.06)); }
