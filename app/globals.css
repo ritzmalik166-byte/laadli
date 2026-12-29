@@ -30,7 +30,7 @@ a{ color:inherit; text-decoration:none; }
 .t-small{ font-size:var(--fs-small); line-height:1.57; font-weight:500; } .t-mini{ font-size:max(12px,calc(var(--fs-small)*.93)); line-height:1.4; font-weight:500; }
 .gold{ color:var(--gold); } .silver{ color:var(--silver); } .dusk{ color:var(--dusk); } .maroon{ color:var(--maroon); } .bronze{ color:var(--bronze); }
 
-.btn{ display:inline-flex; align-items:center; justify-content:center; padding:15px 24px; border:1.5px solid; border-radius:4px; font-size:var(--fs-btn); line-height:1.5; font-weight:600; white-space:nowrap; transition:background-color .25s ease-out,color .25s ease-out,border-color .25s ease-out,box-shadow .25s ease-out,transform .25s ease-out; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; padding:11px 24px; border:1.5px solid; border-radius:4px; font-size:var(--fs-btn); line-height:1.5; font-weight:600; white-space:nowrap; transition:background-color .25s ease-out,color .25s ease-out,border-color .25s ease-out,box-shadow .25s ease-out,transform .25s ease-out; }
 .btn:active{ transform:translateY(1px); } .btn:disabled{ opacity:.65; cursor:progress; }
 .btn--plate{ background:var(--ivory); color:var(--maroon); border-color:var(--gold); } .btn--maroon{ background:var(--maroon); color:var(--parchment); border-color:var(--maroon); }
 .btn--light{ color:var(--parchment); border-color:var(--silver); } .btn--dark{ color:var(--royal); border-color:var(--royal); } .btn--wide{ width:100%; }
@@ -178,7 +178,7 @@ html:not(.darshan-over):has(.darshan:not([data-open])) .hero *{ animation-play-s
   .hero-title{ top:calc(196*var(--u)); font-size:calc(38*var(--u)); line-height:calc(48*var(--u)); white-space:nowrap; }
   .hero-braj{ position:absolute; left:calc(525*var(--u)); top:calc(-80*var(--u)); width:calc(390*var(--u)); margin:0; }
   .hero-text{ top:calc(385*var(--u)); width:calc(560*var(--u)); font-size:max(14.5px,calc(18*var(--u))); }
-  .hero-actions{ top:calc(509*var(--u)); gap:calc(16*var(--u)); flex-wrap:nowrap; } .hero-actions .btn{ padding:calc(15*var(--u)) calc(28*var(--u)); font-size:max(13.5px,calc(16*var(--u))); }
+  .hero-actions{ top:calc(509*var(--u)); gap:calc(16*var(--u)); flex-wrap:nowrap; } .hero-actions .btn{ padding:calc(11*var(--u)) calc(28*var(--u)); font-size:max(13.5px,calc(16*var(--u))); }
   .hero-facts{ top:calc(650*var(--u)); display:flex; gap:calc(26*var(--u)); } .hero-facts li{ --p:calc(84*var(--u)); gap:calc(14*var(--u)); white-space:nowrap; }
   .hero-facts strong,.hero-facts p{ font-size:max(11.5px,calc(14.5*var(--u))); }
 }
@@ -224,7 +224,7 @@ html:not(.darshan-over):has(.darshan:not([data-open])) .hero *{ animation-play-s
   .props{ padding:0; height:calc(716*var(--u)); } .props-stage{ height:100%; display:block; }
   .props-head,.props-texts,.props-controls{ position:absolute; left:calc(80*var(--u)); padding:0; margin:0; }
   .props-head{ top:calc(76*var(--u)); } .props-texts{ top:calc(158*var(--u)); width:calc(450*var(--u)); } .props-text{ gap:calc(14*var(--u)); translate:calc(100*var(--u)) 0; } .props-text[data-side=left]{ translate:calc(-100*var(--u)) 0; }
-  .props-text .actions{ flex-wrap:nowrap; padding-top:calc(14*var(--u)); } .props-text .btn{ padding:calc(15*var(--u)) calc(28*var(--u)); }
+  .props-text .actions{ flex-wrap:nowrap; padding-top:calc(14*var(--u)); } .props-text .btn{ padding:calc(11*var(--u)) calc(28*var(--u)); }
   .props-controls{ top:calc(548*var(--u)); }
   .props-windows{ position:absolute; inset:0; margin:0; height:auto; pointer-events:none; --w:calc(424*var(--u)); } .window{ left:calc(552*var(--u)); top:calc(48*var(--u)); pointer-events:auto; }
   .pos-0{ transform:none; } .pos-1{ transform:translate(calc(434*var(--u)),calc(104*var(--u))) scale(.75); } .pos-2{ transform:translate(calc(800*var(--u)),calc(190*var(--u))) scale(.5); opacity:.5; }
@@ -461,6 +461,8 @@ main:has(.legal) + .footer{ padding-top:92px; } main:has(.legal) + .footer::afte
 /* hero: one painting of Radha Krishna on the swing beneath the tree, its own night melting into the page */
 .hero-tree{ left:auto; right:0; top:calc(var(--head) - 10*var(--s)); width:min(100%,calc(500*var(--s))); transform:translateX(calc(var(--px)*8px)); }
 .hero-tree .living{ -webkit-mask:linear-gradient(90deg,transparent,#000 20%),linear-gradient(#000 86%,transparent 99%); -webkit-mask-composite:source-in; mask:linear-gradient(90deg,transparent,#000 20%) intersect,linear-gradient(#000 86%,transparent 99%); }
+/* the painting is the top-right 839px of a 1479px-wide navy canvas: the box sizes the painting, its night spills left */
+.hero-tree .living{ width:calc(100%*1479/839); margin-left:calc(100% - 100%*1479/839); }
 @media (min-width:640px) and (max-width:1023px){ .hero-tree{ width:calc(420*var(--s)); } }
 @media (min-width:1024px){ .hero-tree{ right:0; top:calc(var(--head) - 50*var(--u)); width:calc(610*var(--u)); } .hero-tree .prakat-glow{ inset:10% 0 30% 25%; } }
 
