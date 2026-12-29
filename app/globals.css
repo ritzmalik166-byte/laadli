@@ -509,3 +509,8 @@ main:has(.legal) + .footer{ padding-top:92px; } main:has(.legal) + .footer::afte
 }
 .visit-peacock .art-shadow{ display:none; }
 @media (min-width:1024px){ .hero-scene{ -webkit-mask:linear-gradient(#000 88%,transparent); mask:linear-gradient(#000 88%,transparent); } }
+
+/* jhula: Radha Krishna sway gently on the swing, hung from the branch above */
+.hero-tree .jhula{ transform-origin:78.43% 2.4%; animation:jhula 5.2s ease-in-out infinite alternate; will-change:rotate; }
+@keyframes jhula{ from{ rotate:-1.8deg; } to{ rotate:1.8deg; } }
+@media (prefers-reduced-motion:reduce){ .hero-tree .jhula{ animation:none; } }

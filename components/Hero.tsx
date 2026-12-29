@@ -34,7 +34,8 @@ export default function Hero() {
         <div className="hero-glow" aria-hidden />
         <div className="hero-swing hero-tree"><div className="prakat">
           <div className="living" style={{ aspectRatio: "1479/1666" }}>
-            <img src="/art/tree.webp" width={1479} height={1666} alt="Radha and Krishna seated together on a golden swing beneath a tree, a peacock at their feet" loading="eager" fetchPriority="high" />
+            <img src="/art/tree-still.webp" width={1479} height={1666} alt="" aria-hidden loading="eager" fetchPriority="high" />
+            <img className="jhula" src="/art/tree-jhula.webp" width={1479} height={1666} alt="Radha and Krishna seated together on a golden swing beneath a tree, a peacock at their feet" loading="eager" fetchPriority="high" />
           </div>
         </div></div>
       </div>
