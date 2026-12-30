@@ -630,3 +630,6 @@ html.lenis .flier-train{ animation:peacock-stream .85s ease-in-out infinite alte
 /* header slides away while scrolling down and returns on scroll up */
 .header{ transition:--tone .6s ease-out,translate .4s cubic-bezier(.2,.7,.2,1); }
 .header[data-hidden]{ translate:0 -130%; }
+
+/* Hero film sound button */
+.film-sound{ position:absolute; z-index:2; top:calc(var(--head) + 16px); right:var(--pad); display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid #ffffff80; border-radius:999px; background:#020f33b3; color:#fff; font-size:14px; font-weight:600; line-height:1; cursor:pointer; }

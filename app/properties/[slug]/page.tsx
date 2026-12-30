@@ -22,7 +22,7 @@ export default async function PropertyPage({ params }: Props) {
     <div className="prop">
       <section className="prop-hero" aria-label={p.name}>
         {p.film
-          ? <HeroFilm src={p.film} label={`Film of ${p.name}`} />
+          ? <HeroFilm key={p.film} src={p.film} label={`Film of ${p.name}`} />
           : <Photo name={p.image} alt={`Artist's impression of ${p.name}`} eager />}
         <div className="prop-hero-in">
           <div><h1 className="t-section">{p.name}</h1><p className="t-lead silver">{p.subtitle}</p></div>
