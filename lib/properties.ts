@@ -1,6 +1,6 @@
 // Page copy: Figma. Details, travel times and FAQs: laadligroup.com project pages.
 export type Property = {
-  slug: string; short: string; name: string; tagline: string; blurb: string; cta: string; image: string; film?: string;
+  slug: string; short: string; name: string; tagline: string; blurb: string; cta: string; image: string; film?: string; walkthrough: string;
   subtitle: string; description: string; gallery: string[];
   facts: { label: string; value: string }[];
   about?: { title: string; paragraphs: string[] };
@@ -20,6 +20,7 @@ export const properties: Property[] = [
     tagline: "Gated Residential Plotted Township | Vrindavan",
     blurb: "A landmark gated residential plotted township on the VIP Road–Sunrakh Road corridor of Vrindavan.",
     cta: "Enquire now", image: "govindvan", film: "/video/govindvan",
+    walkthrough: "https://otherassets.blob.core.windows.net/laadli/Laadli%20Walkthrough%20Video%204k_1-under%2060%20mb_3.mp4",
     subtitle: "Gated Residential Plotted Township | Vrindavan, Mathura",
     description: "A landmark gated residential plotted township located in the VIP Road–Sunrakh Road corridor of Vrindavan.",
     gallery: ["avenue", "villa", "pool"],
@@ -53,6 +54,7 @@ export const properties: Property[] = [
     tagline: "Plotted development in Khatu Shyam",
     blurb: "An integrated enclave of wide, tree-lined avenues and botanical gardens.",
     cta: "Enquire now", image: "shyamavan", film: "/video/shyamavan",
+    walkthrough: "https://otherassets.blob.core.windows.net/laadli/Laadli%20Shyamavan%20Without%20text_03_1.mp4",
     subtitle: "Plotted development, Khatu Shyam",
     description: "An integrated plotted enclave of wide, tree-lined avenues and botanical gardens, planned for long-term value.",
     gallery: ["shyamavan", "living", "avenue"],
@@ -85,6 +87,7 @@ export const properties: Property[] = [
     tagline: "Coming soon in Vrindavan",
     blurb: "An upcoming Laadli development in Vrindavan. Register your interest to receive project updates.",
     cta: "Register interest", image: "radhavan", film: "/video/radhavan",
+    walkthrough: "https://otherassets.blob.core.windows.net/laadli/Laadli%20Radhavan_Rev01.mp4",
     subtitle: "Coming soon, Vrindavan, Uttar Pradesh",
     description: "An upcoming development by Laadli Group in Vrindavan. Register your interest to receive official project announcements.",
     gallery: ["villa", "radhavan-pavilion", "pool"],
