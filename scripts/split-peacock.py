@@ -1,6 +1,9 @@
-"""Cuts the painted peacock (assets-src/peacock.png) into the parts it flies with:
-train, body (head, neck, legs), wing, and the ground it lands on. Every part keeps
-the full 1536 x 864 canvas, so stacked unmoved they rebuild the painting.
+"""Builds the peacock above the footer from its two paintings: the bird
+(assets-src/peacock-bird.png) and the mound it lands on (assets-src/peacock-ground.png).
+Writes the two together as assets-src/peacock.png, which optimize-images.mjs turns into
+the living art, and cuts the parts it flies with: train, body (head, neck, legs), wing,
+ground and the shadow it casts there. Every part keeps the full 1536 x 864 canvas, so stacked unmoved they
+rebuild the picture. Run this first, then `npm run images`.
 
     python3 scripts/split-peacock.py [--debug out.png]
 """
@@ -8,87 +11,85 @@ import sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw
 
-SRC, OUT = "assets-src/peacock.png", "public/art/peacock-fly"
-BODY = [(108,128),(140,92),(150,55),(205,45),(285,95),(245,132),(228,160),(236,285),(300,296),(385,298),(422,410),(436,560),(352,598),(322,566),(250,540),(165,525),(120,445),(112,300),(140,165)]
-WING = [(205,330),(232,298),(300,292),(372,322),(418,395),(440,480),(440,562),(420,600),(380,602),(350,592),(300,520),(240,455),(208,395)]
-LEGS = [[(236,498),(274,503),(272,560),(266,608),(266,626),(292,638),(299,652),(272,658),(234,662),(206,670),(182,666),(196,650),(238,630),(242,600),(238,540)],
-        [(290,512),(324,517),(328,560),(326,618),(334,638),(350,648),(355,664),(336,670),(302,670),(282,692),(260,688),(268,668),(246,666),(288,644),(298,620),(296,560)]]
-TRAIN = [(370,298),(440,350),(580,440),(800,545),(1050,640),(1250,705),(1320,740),(1345,770),(1310,822),(1100,830),(860,820),(700,800),(580,730),(500,672),(440,620),(412,565),(422,410)]
+W, H, OUT = 1536, 864, "public/art/peacock-fly"
+# where each painting sits on the canvas: scale, x, y
+BIRD, GROUND = (.74, 70, 14), (.64, -55, 447)
+DROOP = 122    # how far the tip of the train is let down, so it lies along the mound instead of hanging over it
+# outlines on the bird painting's own pixels; TRAIN is everything right of the line where it leaves the body
+WING = [(204,402),(222,368),(262,348),(320,348),(372,366),(420,410),(464,474),(494,540),(507,600),(500,614),(488,684),(430,664),(365,632),(300,585),(250,520),(216,455)]
+TRAIN = [(330,290),(375,345),(430,400),(475,470),(502,540),(510,600),(492,640),(484,700),(500,1200),(2000,1200),(2000,290)]
 
-im = Image.open(SRC).convert("RGBA")
-src = np.array(im)
-rgb, A = src[:, :, :3].copy(), src[:, :, 3].astype(np.float32)
-H, W = A.shape
-yy, xx = np.mgrid[0:H, 0:W]
+def place(path, at):
+    k, x, y = at
+    im = np.array(Image.open(path).convert("RGBA")).astype(np.float32)
+    a = np.clip((im[:, :, 3] - 24) / (236 - 24), 0, 1)        # drops the haze left by background removal
+    pre = np.dstack([im[:, :, :3] * a[:, :, None], a])
+    small = cv2.GaussianBlur(pre, (0, 0), .35 / k)            # keeps the shrink free of jaggies
+    out = cv2.warpAffine(small, np.float32([[k, 0, x], [0, k, y]]), (W, H), flags=cv2.INTER_LINEAR)
+    alpha = np.clip(out[:, :, 3], 0, 1)
+    return np.clip(out[:, :, :3] / np.maximum(alpha, 1e-3)[:, :, None], 0, 255), alpha
 
-def poly(points, feather=2.0):
-    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon(points, fill=255)
-    m = np.array(m).astype(np.float32) / 255
-    return cv2.GaussianBlur(m, (0, 0), feather) if feather else m
+def poly(points, feather):
+    k, x, y = BIRD
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon([(px * k + x, py * k + y) for px, py in points], fill=255)
+    return cv2.GaussianBlur(np.array(m).astype(np.float32) / 255, (0, 0), feather)
+
+def save(path, colour, alpha, **kw):
+    Image.fromarray(np.dstack([np.clip(colour, 0, 255), np.clip(alpha, 0, 1) * 255]).round().astype(np.uint8), "RGBA").save(path, **kw)
+part = lambda name, colour, alpha: save(f"{OUT}/{name}.webp", colour, alpha, quality=90, method=6)
+
+rgb, A = place("assets-src/peacock-bird.png", BIRD)
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+lie = (yy - DROOP * np.clip((xx - 388) / 962, 0, 1.2) ** 1.4).astype(np.float32)
+def droop(im): return cv2.remap(im.astype(np.float32), xx, lie, cv2.INTER_LINEAR)
+rgb, A = droop(rgb * A[:, :, None]), droop(A)
+rgb = np.clip(rgb / np.maximum(A, 1e-3)[:, :, None], 0, 255)
+ground, G = place("assets-src/peacock-ground.png", GROUND)
+
+# The shadow: tight and dark where the toes and train touch, wide and soft under the body. It only falls on the ground.
+def cast(mask, dx, dy, blur):
+    return cv2.GaussianBlur(cv2.warpAffine(mask.astype(np.float32), np.float32([[1, 0, dx], [0, 1, dy]]), (W, H)), (0, 0), blur)
+feet, tail = A * (yy > 585) * (xx < 372), A * (xx > 372) * (yy > 520)
+pool = np.exp(-(((xx - 285) / 150) ** 2 + ((yy - 640) / 34) ** 2))
+shadow = 1 - (1 - .85 * np.clip(cast(feet, 3, 5, 3) * 1.3, 0, 1)) * (1 - .5 * cast(feet, 12, 14, 9)) * (1 - .42 * pool) * (1 - .8 * cast(tail, 0, 12, 7)) * (1 - .45 * cast(tail, 6, 30, 16))
+shadow = shadow * G
+lit = ground * (1 - shadow)[:, :, None]
+
+both = A + G * (1 - A)
+save("assets-src/peacock.png", (rgb * A[:, :, None] + lit * (G * (1 - A))[:, :, None]) / np.maximum(both, 1e-3)[:, :, None], both)
+
 # The section's soft fade at the bottom, baked into the parts so nothing has to mask them while they move
 # (the same stops as .visit-peacock .living in globals.css, so the hand-over to the living art is exact).
-fade = np.interp(np.arange(H) / H, [0, .74, .83, .92, .99, 1], [1, 1, .72, .28, 0, 0]).astype(np.float32)[:, None]
-def save(name, colour, alpha):
-    Image.fromarray(np.dstack([colour, np.clip(alpha, 0, 255).astype(np.uint8)]), "RGBA").save(f"{OUT}/{name}.webp", quality=90, method=6)
+fade = np.interp(np.arange(H) / H, [0, .82, .89, .95, .995, 1], [1, 1, .72, .28, 0, 0]).astype(np.float32)[:, None]
 
-# The legs are gold; the grass between them is not, and the rock they stand on lies below this (slightly uneven) line.
-rockline = 652 + (xx - 180) * 0.08 + 3 * np.sin(xx / 9.) + 2 * np.sin(xx / 4.3)
-r, g, b = (rgb[:, :, i].astype(np.int16) for i in range(3))
-gold = (r > g - 6) & (r > b + 20)
-legs = np.zeros((H, W), np.float32)
-for leg in LEGS: legs = np.maximum(legs, poly(leg, 0))
-legs = legs * gold * (yy < rockline + 5)
-legs = cv2.morphologyEx(legs, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
-# only the two legs themselves: tufts of gold-edged grass beside them stay on the ground
-lid = cv2.erode((legs > .5).astype(np.uint8), np.ones((3, 3), np.uint8))
-n, lab, stats, _ = cv2.connectedComponentsWithStats(lid, 8)
-keep = 1 + np.argsort(stats[1:, cv2.CC_STAT_AREA])[-2:]
-legs = legs * cv2.dilate(np.isin(lab, keep).astype(np.uint8), np.ones((5, 5), np.uint8))
-legs = cv2.GaussianBlur(legs, (0, 0), .8)
-
-wing_m, train_m = poly(WING, 1.5), poly(TRAIN)
-body_m = np.maximum(poly(BODY), legs)
-train_m = train_m * (1 - body_m)
+wing_m, train_m = poly(WING, 1.5), poly(TRAIN, 2)
+body_m = 1 - train_m
 
 # The wing lifts off its back: under it goes the bird's blue running into the green at the base of the train.
 def grain(y0, y1, x0, x1):
-    t = rgb[y0:y1, x0:x1].astype(np.float32)
+    t = rgb[y0:y1, x0:x1]
     return np.tile(t, (H // t.shape[0] + 1, W // t.shape[1] + 1, 1))[:H, :W]
 blend = np.clip((xx - 250) / 170, 0, 1)[:, :, None]
 shade = (.9 - .25 * np.clip((yy - 300) / 260, 0, 1))[:, :, None]
-back = cv2.GaussianBlur(np.clip((grain(420, 500, 135, 215) * (1 - blend) + grain(400, 470, 440, 520) * blend) * shade, 0, 255).astype(np.uint8), (0, 0), 2.6)
-under_wing = cv2.GaussianBlur(wing_m, (0, 0), 2) * body_m
-body_alpha = np.maximum(A * body_m * (1 - wing_m), 255 * under_wing)
-k = (A * body_m * (1 - wing_m) / np.maximum(body_alpha, 1))[:, :, None]
-body_rgb = (rgb * k + back * (1 - k)).astype(np.uint8)
+back = cv2.GaussianBlur((grain(350, 410, 160, 210) * (1 - blend) + grain(250, 270, 285, 325) * blend) * shade, (0, 0), 2.6)
+under_wing = cv2.GaussianBlur(wing_m, (0, 0), 2) * body_m * A
+painted = A * body_m * (1 - wing_m)
+body_alpha = np.maximum(painted, under_wing)
+k = (painted / np.maximum(body_alpha, 1e-3))[:, :, None]
+body_rgb = rgb * k + back * (1 - k)
 
-save("body", body_rgb, body_alpha * fade)
-save("body-whole", body_rgb, body_alpha)              # unfaded, for the flight: the legs and train stay whole in the air
-save("wing", rgb, A * wing_m)
-save("train", rgb, A * train_m * fade)
-save("train-whole", rgb, A * train_m)
+part("body", body_rgb, body_alpha * fade)
+part("body-whole", body_rgb, body_alpha)              # unfaded, for the flight: the legs and train stay whole in the air
+part("wing", rgb, A * wing_m)
+part("train", rgb, A * train_m * fade)
+part("train-whole", rgb, A * train_m)
 
-# The ground it lands on, with nothing of the bird left in it.
-shape = np.maximum(np.maximum(poly(BODY), wing_m), train_m)
-near = np.maximum(cv2.dilate((shape > .03).astype(np.uint8), np.ones((11, 11), np.uint8)),
-                  cv2.dilate((legs > .05).astype(np.uint8), np.ones((5, 5), np.uint8))).astype(np.float32)
-feet_box = (xx > 170) & (xx < 365) & (yy > rockline) & (yy < 720)
-near[feet_box] = 0                           # the rock under the feet stays...
-toes = cv2.dilate((legs > .05).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & feet_box
-pix = rgb.copy()
-ty, tx = np.nonzero(toes)
-below = np.minimum(ty + 34, H - 1)
-pix[ty, tx] = rgb[below, tx]                 # ...with the toes painted out by the rock just below them
-alpha = A * (1 - cv2.GaussianBlur(near, (0, 0), 2))
-alpha[ty, tx] = np.maximum(alpha[ty, tx], A[below, tx])
-alpha[:540] = 0                              # nothing of the ground stands this high
-alpha[780:, 690:1320] = 0                    # the hem of the train along the bottom
-n, lab, stats, _ = cv2.connectedComponentsWithStats((alpha > 40).astype(np.uint8), 8)
-for i in range(1, n):
-    if stats[i, cv2.CC_STAT_AREA] < 2500: alpha[lab == i] = 0
-save("ground", pix, alpha * fade)
+# At rest the ground is left out behind the faded part of the bird, or it would show through; in flight it is whole.
+part("ground", ground, G * fade * (1 - A * (fade < .999)))
+part("shadow", np.zeros_like(ground), shadow * fade * (1 - A * (fade < .999)))
+part("ground-whole", ground, G * fade)
 
 if "--debug" in sys.argv:
-    dbg = im.copy(); d = ImageDraw.Draw(dbg)
-    for p, c in ((BODY, "red"), (WING, "cyan"), (TRAIN, "magenta"), *((l, "yellow") for l in LEGS)): d.line(p + [p[0]], fill=c, width=2)
-    dbg.save(sys.argv[-1])
+    dbg = Image.open("assets-src/peacock-bird.png").convert("RGBA"); d = ImageDraw.Draw(dbg)
+    for p, c in ((WING, "cyan"), (TRAIN, "magenta")): d.line(p + [p[0]], fill=c, width=3)
+    base = Image.new("RGBA", dbg.size, "#123"); base.alpha_composite(dbg); base.save(sys.argv[-1])

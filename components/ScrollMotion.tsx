@@ -107,7 +107,9 @@ export default function ScrollMotion() {
         birdAim = done <= 0 ? 0 : left <= 0 ? 1 : done / (done + left);
         if (birdNow < 0) birdNow = birdAim;
         birdNow += (birdAim - birdNow) * (1 - Math.exp(-1.15 * dt / 1000));
-        if (Math.abs(birdAim - birdNow) < 0.0003) birdNow = birdAim;
+        // never slower than this, so it comes down and lands instead of hanging just above the ground
+        const least = 0.09 * dt / 1000, gap = birdAim - birdNow;
+        birdNow = Math.abs(gap) <= least ? birdAim : birdNow + Math.sign(gap) * Math.max(0, least - Math.abs(gap) * 0.00115 * dt);
         const s = birdNow.toFixed(4);
         if (s !== birdLast) {
           birdLast = s; bird.style.setProperty("--p", s);

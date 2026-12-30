@@ -5,8 +5,8 @@ import { prefersStill } from "@/lib/hooks";
 
 const facts = [
   { key: "location", label: "Projects", lines: ["5 Projects", "Delivered"] },
-  { key: "tree", label: "Developed", lines: ["50+ acres of", "thoughtful land"] },
-  { key: "family", label: "Community", lines: ["1200+", "happy families"] },
+  { key: "developed", label: "Developed", lines: ["50+ acres of", "thoughtful land"] },
+  { key: "community", label: "Community", lines: ["1200+", "happy families"] },
   { key: "progress", label: "In progress", lines: ["10+ acres under", "construction"] },
 ];
 const petals = Array.from({ length: 11 }, (_, i) => ({ left: 34 + ((i * 37) % 64), delay: -(i * 2.7), time: 13 + ((i * 5) % 9), size: 7 + ((i * 3) % 6) }));

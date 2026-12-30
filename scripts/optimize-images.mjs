@@ -18,6 +18,12 @@ for (const [n, w] of Object.entries(art)) await sharp(src(n)).resize({ width: w 
 await sharp(src("rope")).resize({ width: 36 }).webp({ quality: 86 }).toFile("public/art/rope.webp");
 await sharp(src("vine")).trim().resize({ width: 160 }).webp({ quality: 88, alphaQuality: 92 }).toFile("public/art/vine.webp");
 
+// Marble pendants in the hero: trimmed to the carving
+for (const n of ["location", "developed", "community", "progress"]) {
+  const cut = await sharp(src(`pendant-${n}`)).trim({ background: "#0000", threshold: 20 }).toBuffer();
+  await sharp(cut).resize({ height: 400 }).webp({ quality: 88, alphaQuality: 95 }).toFile(`public/art/pendant-${n}.webp`);
+}
+
 // Silver frame and bell: drop the faint specks left by background removal
 for (const [n, w, box] of [["jharokha-silver", 900], ["bell-silver", 420, { left: 236, top: 0, width: 784, height: 1086 }]]) {
   const { data, info } = await sharp(src(n)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

@@ -163,7 +163,9 @@ html:not(.darshan-over):has(.darshan:not([data-open])) .hero *{ animation-play-s
 .hero-facts .pendant{ --p:inherit; transform-origin:50% 0; animation:tick 4s ease-in-out infinite alternate; }
 @keyframes tick{ from{ rotate:-3deg; } to{ rotate:3deg; } }
 .hero-facts li:nth-child(even) .pendant{ animation-duration:4.7s; }
-.pendant--tree{ --bx:-1.2857; } .pendant--family{ --bx:-2.5107; } .pendant--progress{ --by:-1.2143; } .pendant--temple{ --bx:-1.2857; --by:-1.2143; }
+.pendant--location,.pendant--developed,.pendant--community,.pendant--progress{ background-position:center top; background-size:contain; }
+.pendant--location{ background-image:url(/art/pendant-location.webp); } .pendant--developed{ background-image:url(/art/pendant-developed.webp); } .pendant--community{ background-image:url(/art/pendant-community.webp); } .pendant--progress{ background-image:url(/art/pendant-progress.webp); }
+.pendant--temple{ --bx:-1.2857; --by:-1.2143; }
 .petals{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
 .petals i{ position:absolute; top:-3%; border-radius:80% 0 70% 10%; background:linear-gradient(135deg,#ffe08a,#e7a52c 60%,#b9761a); opacity:0; animation:petal linear infinite; }
 @keyframes petal{ 0%{ transform:translate3d(0,0,0) rotate(0); opacity:0; } 8%{ opacity:.85; } 50%{ transform:translate3d(-7vw,52vh,0) rotate3d(1,.6,.4,420deg); } 88%{ opacity:.7; } 100%{ transform:translate3d(-3vw,104vh,0) rotate3d(1,.6,.4,860deg); opacity:0; } }
@@ -456,12 +458,15 @@ main:has(.legal) + .footer{ padding-top:92px; } main:has(.legal) + .footer::afte
 .flier{ position:absolute; inset:0; display:none; }
 .flier img,.flier-bird{ position:absolute; inset:0; width:100%; height:100%; }
 .flier-bird{ transform-origin:20% 46%; }
-.flier-wing{ transform-origin:15.6% 37.3%; }
+.flier-wing{ transform-origin:15.6% 33.7%; }
 .flier-wing.far{ filter:brightness(.5) saturate(.85); translate:-1.6% 2%; }
-.flier-train{ transform-origin:26% 38%; }
+.flier-train{ transform-origin:26% 34%; }
 html.lenis .flier{ display:block; --at:calc(var(--p,1)*-.999s); opacity:clamp(0,(1 - var(--p,1))*400,1); }
 html.lenis .visit-peacock .living{ opacity:clamp(0,(var(--p,1) - .9975)*400,1); }
 html.lenis .flier-ground{ opacity:clamp(0,var(--p,1)*5,1); }
+html.lenis .flier-under{ opacity:clamp(0,min(var(--p,1)*5,(1 - var(--p,1))*12),1); } /* the ground behind the bird, gone once the bird covers it */
+/* its shadow gathers under it as it comes down, and closes up on the feet as they touch */
+html.lenis .flier-shadow{ --d:clamp(0,(1 - var(--p,1))*4,1); opacity:calc((1 - var(--d))*(1 - var(--d))); translate:calc(var(--d)*9%) 0; }
 html.lenis .flier-whole{ opacity:clamp(0,(1 - var(--p,1))*7,1); } /* whole in the air, settling into the section's fade over the last stretch */
 html.lenis .flier-bird{ animation:peacock-fly 1s linear paused both; animation-delay:var(--at); will-change:translate,scale,rotate,opacity; }
 html.lenis .flier-wing{ animation:peacock-flap .85s ease-in-out infinite; will-change:transform; }
@@ -492,8 +497,9 @@ html.lenis .flier-train{ animation:peacock-stream .85s ease-in-out infinite alte
   80%{ translate:6.48vw -3.72vh; scale:0.9645; rotate:-0.46deg; opacity:1.00; }
   84%{ translate:4.44vw -2.59vh; scale:0.9757; rotate:-0.27deg; opacity:1.00; }
   88%{ translate:2.72vw -1.63vh; scale:0.9851; rotate:-0.14deg; opacity:1.00; }
-  92%{ translate:1.37vw -0.85vh; scale:0.9925; rotate:-0.05deg; opacity:1.00; }
-  96%{ translate:0.42vw -0.28vh; scale:0.9977; rotate:-0.01deg; opacity:1.00; }
+  92%{ translate:1.20vw -0.95vh; scale:0.9925; rotate:-0.05deg; opacity:1.00; }
+  96%{ translate:0.00vw 0.00vh; scale:1.0000; rotate:0.00deg; opacity:1.00; } /* touchdown */
+  98%{ translate:0.00vw 0.45vh; scale:1.0000 0.9930; rotate:0.35deg; opacity:1.00; } /* its weight comes down, then it stands */
   100%{ translate:0.00vw -0.00vh; scale:1.0000; rotate:-0.00deg; opacity:1.00; }
 }
 /* the wing beats on its own steady rhythm, however fast the page is scrolled; --amp (set with --p) calms the beat
@@ -503,7 +509,7 @@ html.lenis .flier-train{ animation:peacock-stream .85s ease-in-out infinite alte
 .planner{ z-index:6; }
 /* its mound reaches down into the footer and melts into the same night, so the two are one ground */
 .visit{ overflow:clip visible; } .footer{ isolation:auto; background:none; } .footer::before{ z-index:-1; } .footer-in,.footer-base{ position:relative; }
-.visit-peacock .living{ -webkit-mask:linear-gradient(#000 74%,rgb(0 0 0/.72) 83%,rgb(0 0 0/.28) 92%,transparent 99%); mask:linear-gradient(#000 74%,rgb(0 0 0/.72) 83%,rgb(0 0 0/.28) 92%,transparent 99%); } .visit-peacock{ margin-bottom:-44px; }
+.visit-peacock .living{ -webkit-mask:linear-gradient(#000 82%,rgb(0 0 0/.72) 89%,rgb(0 0 0/.28) 95%,transparent 99.5%); mask:linear-gradient(#000 82%,rgb(0 0 0/.72) 89%,rgb(0 0 0/.28) 95%,transparent 99.5%); } .visit-peacock{ margin-bottom:-44px; }
 @media (min-width:1024px){ .visit-peacock{ margin-bottom:0; bottom:calc(-84*var(--u)); } }
 /* the planner stands up off the ground like a page being lifted towards you, and the words drift slower than the card */
 /* the card waits until the night is well on its way, then rises slowly from lower down and eases to a stop */
