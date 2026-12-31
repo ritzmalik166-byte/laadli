@@ -5,7 +5,7 @@ import sharp from "sharp";
 const src = (n) => `assets-src/${n}.png`;
 
 // 1. Photographs and scenes → two WebP widths for srcset
-const photos = ["avenue", "pavilion", "radhavan", "shyamavan", "govindvan", "pool", "living", "villa", "villa-center", "radhavan-pavilion", "map", "dawn", "afternoon", "night", "texture", "am-gym", "am-golf", "am-pool", "am-goushala", "am-meditation", "gather", "unwind", "prop-govindvan", "prop-shyamavan", "prop-radhavan", "visit-govindvan", "visit-shyamavan", "visit-radhavan"];
+const photos = ["avenue", "pavilion", "radhavan", "shyamavan", "govindvan", "pool", "living", "villa", "villa-center", "radhavan-pavilion", "map", "dawn", "afternoon", "night", "texture", "am-gym", "am-golf", "am-pool", "am-goushala", "am-meditation", "gather", "unwind", "settle-in", "be-still", "prop-govindvan", "prop-shyamavan", "prop-radhavan", "visit-govindvan", "visit-shyamavan", "visit-radhavan"];
 for (const n of photos) {
   const { width } = await sharp(src(n)).metadata();
   await sharp(src(n)).webp({ quality: 82 }).toFile(`public/img/${n}.webp`);
