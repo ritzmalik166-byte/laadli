@@ -57,7 +57,7 @@ export const properties: Property[] = [
     walkthrough: "https://otherassets.blob.core.windows.net/laadli/Laadli%20Shyamavan%20Without%20text_03_1.mp4",
     subtitle: "Plotted development, Khatu Shyam",
     description: "An integrated plotted enclave of wide, tree-lined avenues and botanical gardens, planned for long-term value.",
-    gallery: ["shyamavan", "living", "avenue"],
+    gallery: ["shyamavan", "shyamavan-family", "avenue"],
     facts: [{ label: "Type", value: "Plotted development" }, { label: "Location", value: "Khatu Shyam" }, { label: "Status", value: "Ask us for availability" }, developer],
     about: { title: "Where faith becomes everyday life", paragraphs: [
       "A gated plotted township on the NH-52 Jaipur–Sikar Highway, about 5 minutes from Shree Khatu Shyam Ji Mandir. The total land area of the project is 12,14,052.91 sq. ft.",
