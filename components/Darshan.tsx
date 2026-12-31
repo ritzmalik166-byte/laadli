@@ -5,7 +5,7 @@ import { prefersStill } from "@/lib/hooks";
 
 /**
  * Opening of the home page, after the Figma preloader (217:3288 onwards): two
- * closed doors, the pearl border and the Braj lettering arrive, then the logo,
+ * closed doors, a row of marble bells and the Braj lettering arrive, then the logo,
  * and the doors slide apart while the lettering settles into its place in the
  * banner. A click or key press skips it. It lives in the layout, so moving
  * between pages never replays it. The browser animates it on its own, and the
@@ -66,7 +66,7 @@ export default function Darshan() {
   return (
     <div className="darshan" data-stage={stage} data-open={stage === "open" || undefined} role="status" aria-label="Loading the Laadli Group website">
       <Door side="l" /><Door side="r" />
-      <img className="l-pearls" src="/art/pearls.webp" width={1440} height={480} alt="" />
+      <div className="l-bells" aria-hidden />
       <img ref={word} className="l-word" src="/art/lettering.webp" width={1100} height={733} alt="" fetchPriority="high" />
       <img className="l-logo" src="/loader/logo.webp" width={600} height={307} alt="" fetchPriority="high" />
       <div className="l-line"><i /></div>

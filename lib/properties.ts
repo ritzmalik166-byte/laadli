@@ -90,7 +90,7 @@ export const properties: Property[] = [
     walkthrough: "https://otherassets.blob.core.windows.net/laadli/Laadli%20Radhavan_Rev01.mp4",
     subtitle: "Coming soon, Vrindavan, Uttar Pradesh",
     description: "An upcoming development by Laadli Group in Vrindavan. Register your interest to receive official project announcements.",
-    gallery: ["villa-center", "radhavan-pavilion", "radhavan-garden"],
+    gallery: ["radhavan-pavilion-center", "villa-center", "radhavan-garden"],
     facts: [{ label: "Type", value: "To Be Announced" }, { label: "Location", value: "Vrindavan, Uttar Pradesh" }, { label: "Status", value: "Coming Soon" }, developer],
   },
 ];

@@ -118,23 +118,24 @@ html:not(.darshan-over):has(.darshan:not([data-open])) .hero *{ animation-play-s
 .l-door::before{ width:calc(341.4*var(--d)); border-left:calc(3*var(--d)) solid var(--gold); } .l-door::after{ width:calc(325.3*var(--d)); background:var(--midnight); border-left:calc(1.25*var(--d)) solid var(--gold); }
 .l-door--r::before,.l-door--r::after{ right:auto; left:0; border-left:0; } .l-door--r::before{ border-right:calc(3*var(--d)) solid var(--gold); } .l-door--r::after{ border-right:calc(1.25*var(--d)) solid var(--gold); }
 .l-edge{ top:0; right:0; width:2px; height:calc(var(--oy) + 900*var(--d)); background:linear-gradient(rgb(212 173 97/.9),rgb(212 173 97/.55) 50%,rgb(212 173 97/0) 70%); transition:opacity var(--t) var(--ease); } .l-door--r .l-edge{ right:auto; left:0; }
-.l-pearls{ will-change:transform; top:0; left:50%; width:max(100%,820px); height:auto; margin-left:calc(max(100vw,820px)/-2); transition:transform 2.4s var(--ease); }
+/* the same row of marble bells as the walk-through section */
+.l-bells{ top:0; left:0; right:0; height:clamp(44px,min(5.6vw,84*var(--d)),104px); background:url(/art/bell.webp) 0 0/auto 100% round no-repeat; filter:drop-shadow(0 4px 5px rgb(0 0 0/.35)); will-change:transform; transition:transform 2.4s var(--ease); }
 .l-word{ left:calc(50% - 270*var(--d)); top:calc(var(--oy) + 262*var(--d)); width:calc(540*var(--d)); height:auto; transform-origin:0 0; will-change:transform,opacity; transition:transform 2.7s var(--ease) .2s,opacity 1.6s ease-out .2s; }
 .l-logo{ --w:calc(200*var(--d)); left:calc(50% - var(--w)/2); top:calc(var(--oy) + 664*var(--d)); width:var(--w); height:auto; will-change:transform,opacity; transition:transform 1.7s var(--ease) 1.2s,opacity 1.4s ease-out 1.2s; }
 .l-line{ left:calc(50% - 110*var(--d)); top:calc(var(--oy) + 806*var(--d)); width:calc(220*var(--d)); height:2px; background:rgb(217 184 113/.25); transition:opacity .4s var(--ease); }
 .l-line i{ position:absolute; inset:0; background:var(--gold); transition:transform 3s cubic-bezier(.45,0,.3,1); }
-@media (max-aspect-ratio:1/1){ .l-logo{ --w:calc(290*var(--d)); top:calc(var(--oy) + 640*var(--d)); } .l-line{ top:calc(var(--oy) + 830*var(--d)); } }
+@media (max-aspect-ratio:1/1){ .l-bells{ height:clamp(54px,5.6vw,104px); } .l-logo{ --w:calc(290*var(--d)); top:calc(var(--oy) + 640*var(--d)); } .l-line{ top:calc(var(--oy) + 830*var(--d)); } }
 /* 1 closed doors */
 .darshan[data-stage=closed] .l-jali{ opacity:.4; } .darshan[data-stage=closed] .l-edge{ opacity:.3; }
 .darshan[data-stage=closed] :is(.l-fill,.l-outer,.l-inner),.darshan[data-stage=closed] .l-door::before,.darshan[data-stage=closed] .l-door::after{ opacity:0; }
-.darshan[data-stage=closed] .l-pearls{ transform:translateY(-31.25%); } .darshan[data-stage=closed] .l-line i{ transform:scaleX(.027); }
+.darshan[data-stage=closed] .l-bells{ transform:translateY(-115%); } .darshan[data-stage=closed] .l-line i{ transform:scaleX(.027); }
 .darshan[data-stage=closed] .l-word{ opacity:0; transform:translate(calc(40*var(--d)),calc(38*var(--d))) scale(.852); } .darshan[data-stage=closed] .l-logo{ opacity:0; transform:translateY(calc(26*var(--d))); }
 /* 2 Braj, then the logo: one unbroken movement, each part starting before the last has come to rest */
 /* 4 the doors open; the lettering goes to its place in the banner */
 .darshan[data-open]{ pointer-events:none; }
-.darshan[data-open] .l-word{ transition:transform 2.4s var(--glide); } .darshan[data-open] .l-pearls{ transition:transform 2.1s var(--glide); } .darshan[data-open] :is(.l-logo,.l-line){ transition:opacity .7s ease-out; }
+.darshan[data-open] .l-word{ transition:transform 2.4s var(--glide); } .darshan[data-open] .l-bells{ transition:transform 2.1s var(--glide); } .darshan[data-open] :is(.l-logo,.l-line){ transition:opacity .7s ease-out; }
 .darshan[data-open] .l-door--l{ transform:translateX(calc(-100% - 4px)); } .darshan[data-open] .l-door--r{ transform:translateX(calc(100% + 4px)); }
-.darshan[data-open] .l-pearls{ transform:translateY(-35.42%); } .darshan[data-open] :is(.l-logo,.l-line){ opacity:0; }
+.darshan[data-open] .l-bells{ transform:translateY(-115%); } .darshan[data-open] :is(.l-logo,.l-line){ opacity:0; }
 @media (prefers-reduced-motion:reduce){ .darshan[data-open]{ opacity:0; transition:opacity .28s linear!important; } .darshan[data-open] .l-door{ transform:none!important; } }
 
 /* ── hero ── */
