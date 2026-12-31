@@ -23,7 +23,7 @@ export const properties: Property[] = [
     walkthrough: "https://otherassets.blob.core.windows.net/laadli/Laadli%20Walkthrough%20Video%204k_1-under%2060%20mb_3.mp4",
     subtitle: "Gated Residential Plotted Township | Vrindavan, Mathura",
     description: "A landmark gated residential plotted township located in the VIP Road–Sunrakh Road corridor of Vrindavan.",
-    gallery: ["avenue", "villa", "pool"],
+    gallery: ["avenue", "villa-center", "pool"],
     facts: [{ label: "Type", value: "Gated Residential Plotted Township" }, { label: "Location", value: "Vrindavan, Mathura" }, { label: "Status", value: "Ask us for availability" }, developer],
     about: { title: "For Those Who Want More Than a Visit to Vrindavan", paragraphs: [
       "Laadli Govindvan is a landmark gated residential plotted township by Laadli Group, strategically located in the prime VIP Road–Sunrakh Road corridor of Vrindavan.",
